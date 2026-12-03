@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>餐厅菜品管理</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">CRUD E2E LAB</p>
+      <h1>餐厅菜品管理</h1>
+      <p>用真实浏览器操作验证新增、编辑、删除、筛选、分页和错误恢复。</p>
+    </header>
+
+    <section class="card" aria-labelledby="dish-form-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">EDITOR</p>
+          <h2 id="dish-form-title">新增菜品</h2>
+        </div>
+        <span id="form-mode" class="mode-pill">CREATE</span>
+      </div>
+      <form id="dish-form" class="form-grid" aria-label="菜品表单">
+        <input id="dish-id" type="hidden" />
+        <label>菜品名称<input id="dish-name" name="name" required /></label>
+        <label>分类<select id="dish-category" name="category">
+          <option>主菜</option><option>主食</option><option>甜品</option><option>饮品</option>
+        </select></label>
+        <label>价格<input id="dish-price" name="price" type="number" min="0.01" step="0.01" required /></label>
+        <label>状态<select id="dish-status" name="status">
+          <option>在售</option><option>售罄</option>
+        </select></label>
+        <div class="form-actions">
+          <button id="save-dish" class="primary" type="submit">保存菜品</button>
+          <button id="cancel-edit" type="button" hidden>取消编辑</button>
+        </div>
+      </form>
+      <p id="form-message" class="message" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="list-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CATALOG</p>
+          <h2 id="list-title">菜品列表</h2>
+        </div>
+        <span id="list-status" class="message" role="status"></span>
+      </div>
+      <form id="filter-form" class="filter-bar" aria-label="菜品筛选">
+        <label>搜索<input id="filter-search" placeholder="菜品名称" /></label>
+        <label>分类<select id="filter-category"><option value="">全部分类</option><option>主菜</option><option>主食</option><option>甜品</option><option>饮品</option></select></label>
+        <label>状态<select id="filter-status"><option value="">全部状态</option><option>在售</option><option>售罄</option></select></label>
+        <button class="secondary" type="submit">应用筛选</button>
+        <button id="reset-filter" type="button">重置</button>
+      </form>
+      <div class="table-wrap">
+        <table aria-label="菜品列表">
+          <thead><tr><th>名称</th><th>分类</th><th>价格</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody id="dish-rows"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <button id="previous-page" type="button">上一页</button>
+        <span id="page-info" aria-live="polite"></span>
+        <button id="next-page" type="button">下一页</button>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

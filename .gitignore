@@ -13,6 +13,22 @@ __pycache__/
 .pytest_cache/
 experiments/**/runs/
 artifacts/private/
+artifacts/**/raw/
+
+# Historical OpenHands raw output remains available in the local workspace.
+artifacts/openhands-*/events/
+artifacts/openhands-*/events-*.json
+artifacts/openhands-*/openhands-fixed-events*.json
+artifacts/openhands-*/*.log
+artifacts/openhands-*/deepseek-config-check.txt
+artifacts/openhands-*/terminal-evidence.txt
+
+# Browser storage and raw request captures.
+**/.auth/
+**/storage-state.json
+**/storageState.json
+*.har
+*.har.zip
 
 # OS and editor files
 .DS_Store

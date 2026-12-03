@@ -1,0 +1,10 @@
+test_api_contract_is_not_only_health (test_api.MountainCatalogContract) ... ok
+test_seed_data_has_required_fields (test_api.MountainCatalogContract) ... ok
+test_frontend_has_route_controls_and_api_client (test_frontend_contract.FrontendContract) ... ok
+test_backend_declares_crud_and_pagination (test_hidden_contract.HiddenAcceptance) ... ok
+test_frontend_wires_create_edit_delete_and_pagination (test_hidden_contract.HiddenAcceptance) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

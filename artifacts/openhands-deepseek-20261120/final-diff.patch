@@ -1,0 +1,11 @@
+diff --git a/experiments/e001-local-agent-quality-loop/task-repo/slugify.py b/experiments/e001-local-agent-quality-loop/task-repo/slugify.py
+index 9d91fee..194a508 100644
+--- a/experiments/e001-local-agent-quality-loop/task-repo/slugify.py
++++ b/experiments/e001-local-agent-quality-loop/task-repo/slugify.py
+@@ -3,4 +3,5 @@ import re
+ 
+ def slugify(value: str) -> str:
+     value = value.strip().lower()
+-    return re.sub(r"\\s+", "-", value)
++    value = re.sub(r"\s+", "-", value)
++    return value.strip("-")

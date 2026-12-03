@@ -16,9 +16,11 @@ This repository investigates and prototypes quality harnesses for AI-assisted so
 
 ## Repository layout
 
-- `docs/research/` contains research reports, trial notes, papers, and decision records.
+- `docs/radar/` contains the capability catalog and current adoption judgments.
+- `docs/research/components/` groups single-component reports, `docs/research/workflows/` describes combinations, and `docs/research/comparisons/` holds comparative reports. Research-wide decisions and methodology live directly under `docs/research/`.
+- `docs/ops/` records environment setup, run commands, cleanup, and recovery.
 - `experiments/` contains reproducible experiment definitions and scripts.
-- `artifacts/` contains generated reports that are safe to commit and contain no secrets.
+- `artifacts/` contains curated evidence and indexes. Full local runs and raw captures stay in ignored locations. See the [Git evidence policy](docs/radar/README.md#git-收录规则).
 - `infra/` contains Docker and local-only setup files.
 - `skills/research-harness/` contains the reusable research-trial skill and Chinese HTML report template.
 

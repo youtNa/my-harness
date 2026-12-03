@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 开发技术雷达 · my-harness</title>
+<style>
+:root { color-scheme: light; --ink:#182f32; --muted:#486064; --accent:#075c50; --line:#d4e0dc; --paper:#f2f7f4; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; color:var(--ink); background:var(--paper); }
+.wrap { width:min(1100px, calc(100% - 32px)); margin:auto; }
+header { padding:clamp(1.4rem,5vw,3.5rem) 0 1.6rem; background:#103d3b; color:white; }
+header a { color:#ceefe2; }
+header p { max-width:46rem; }
+h1 { font-size:clamp(2rem,5vw,3.45rem); line-height:1.15; margin:.5rem 0; }
+h2 { font-size:1.24rem; }
+main { padding:1.3rem 0 3rem; }
+a { color:var(--accent); text-underline-offset:.2em; }
+a:focus-visible, select:focus-visible { outline:3px solid #13846b; outline-offset:3px; }
+.filters { display:flex; flex-wrap:wrap; gap:.65rem; margin:0 0 1.25rem; }
+label { display:grid; gap:.2rem; font-size:.9rem; font-weight:650; }
+select { border:1px solid #9fbbaf; border-radius:6px; background:white; font:inherit; min-height:42px; padding:.4rem .65rem; color:var(--ink); }
+.layout { display:grid; grid-template-columns:minmax(0, .93fr) minmax(0, 1.07fr); gap:1rem; align-items:start; }
+.panel { background:white; border:1px solid var(--line); border-radius:12px; padding:clamp(.85rem,2vw,1.35rem); }
+.panel h2 { margin-top:0; }
+.plot { position:relative; width:min(100%, 480px); margin:auto; aspect-ratio:1; border:1px solid var(--line); border-radius:50%; background:linear-gradient(90deg, transparent calc(50% - .5px), #93afa4 calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)), linear-gradient(180deg, transparent calc(50% - .5px), #93afa4 calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)), radial-gradient(circle closest-side, #d1eedf 25%, #e1f1e9 25% 50%, #edf5ef 50% 75%, #f7f8f3 75%); }
+.dot { display:grid; place-items:center; width:clamp(23px,5vw,32px); aspect-ratio:1; position:absolute; transform:translate(-50%, -50%); border-radius:50%; background:#075c50; color:white; font-size:.82rem; font-weight:750; text-decoration:none; border:2px solid white; }
+.dot.workflow { background:#784419; border-radius:7px; }
+.dot.group { width:auto; min-width:32px; padding:0 4px; border-radius:10px; background:#455260; }
+article[hidden] { display:none; }
+.legend { margin:.9rem 0 0; padding:0; list-style:none; display:grid; gap:.15rem; grid-template-columns:repeat(2,minmax(0,1fr)); font-size:.85rem; color:var(--muted); }
+.note { font-size:.88rem; color:var(--muted); }
+article { scroll-margin:12px; border-top:1px solid var(--line); padding:.7rem 0; }
+article:target { background:#e8f5ee; }
+article h3 { margin:.2rem 0; font-size:1rem; }
+article .status { color:var(--accent); font-weight:650; font-size:.85rem; }
+article p { margin:.36rem 0; font-size:.92rem; }
+article a { display:inline-block; padding:.25rem 0; }
+@media(max-width:760px) { .layout { grid-template-columns:minmax(0,1fr); } }
+</style>
+<script defer src="./catalog.js"></script>
+<script defer src="./radar.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="../../README.md">my-harness</a>
+    <h1>AI 开发技术雷达</h1>
+    <p>从开发执行、协作编排、质量验证和观测回放找组件。点开条目查看它适用的范围、实测证据和仍待验证的问题。</p>
+    <p><a href="../research/README.md">研究索引</a> · <a href="../../experiments/README.md">实验入口</a> · <a href="./README.md">维护与 Git 规则</a></p>
+  </div>
+</header>
+<main class="wrap">
+  <form class="filters" aria-label="筛选雷达条目">
+    <label>能力<select id="area"><option value="">全部能力</option><option value="execution">开发执行与运行时</option><option value="orchestration">协作与编排</option><option value="verification">验证与质量门禁</option><option value="observability">观测与回放</option></select></label>
+    <label>状态<select id="ring"><option value="">全部状态</option><option value="adopt">采用</option><option value="trial">试用</option><option value="assess">评估</option><option value="hold">暂缓</option></select></label>
+    <label>类型<select id="type"><option value="">全部类型</option><option value="component">组件</option><option value="workflow">组合</option></select></label>
+  </form>
+  <noscript><p>启用 JavaScript 可查看雷达和筛选。报告也可从 <a href="../research/README.md">研究索引</a> 打开。</p></noscript>
+  <div class="layout">
+    <section class="panel" aria-labelledby="plot-title">
+      <h2 id="plot-title">能力与采用状态</h2>
+      <div class="plot" id="plot" role="group" aria-label="四象限技术雷达"></div>
+      <ul class="legend">
+        <li>左上 · 开发执行与运行时</li><li>右上 · 协作与编排</li>
+        <li>左下 · 观测与回放</li><li>右下 · 验证与质量门禁</li>
+      </ul>
+      <p class="note">由内向外为采用、试用、评估、暂缓。圆点代表单组件，方点代表组合。带加号的点可筛出同一区域的多个条目。</p>
+    </section>
+    <section class="panel" aria-labelledby="list-title">
+      <h2 id="list-title">条目与证据</h2>
+      <p id="count" class="note" aria-live="polite"></p>
+      <div id="entries"></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

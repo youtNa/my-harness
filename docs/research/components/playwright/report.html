@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playwright 组件研究报告 · E003</title>
+<style>
+:root { color-scheme: light; --ink: #142a30; --muted: #4f6266; --paper: #f3f6f4; --white: #fff; --line: #d4dfdb; --accent: #095d56; --wash: #e6f4ed; --warn: #824119; --warn-bg: #faf0df; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+.hero { padding: clamp(2.5rem, 7vw, 5rem) 0 2.25rem; color: white; background: #123d3d; }
+.wrap, main { width: min(1080px, calc(100% - 36px)); margin: auto; }
+h1, h2, h3, h4 { line-height: 1.28; }
+h1 { font-size: clamp(2rem, 5.2vw, 3.65rem); letter-spacing: -.035em; margin: .4rem 0 1rem; }
+h2 { font-size: clamp(1.35rem, 3.1vw, 1.85rem); margin: 0 0 1rem; }
+h3 { font-size: 1.13rem; margin: 1.35rem 0 .5rem; }
+.hero p { max-width: 780px; margin: .55rem 0; }
+.meta { color: #c5e1d7; font-size: .88rem; }
+nav { padding: .95rem 0; border-bottom: 1px solid var(--line); background: var(--white); }
+nav .wrap { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+main { padding: 1.25rem 0 3rem; }
+.subsection + .subsection { margin-top: 1.6rem; }
+.subsection h3 { scroll-margin-top: .75rem; }
+section { margin: 0 0 1rem; padding: clamp(1rem, 3.5vw, 2rem); background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+a { color: var(--accent); text-underline-offset: .18em; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #0b7f6c; outline-offset: 3px; }
+p, ul, ol { margin: .55rem 0 .9rem; }
+li + li { margin-top: .35rem; }
+.cards, .media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card, .flow { background: var(--wash); padding: .85rem 1rem; border-radius: 8px; }
+.card strong { display: block; margin-bottom: .15rem; color: var(--accent); }
+.card.warn { background: var(--warn-bg); }
+.card.warn strong { color: var(--warn); }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; font-weight: 600; }
+.flow span { display: inline-block; }
+.flow .arrow { color: var(--accent); }
+figure { margin: 0; min-width: 0; }
+figure video, figure img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+figcaption, .note { color: var(--muted); font-size: .9rem; }
+figcaption { margin-top: .5rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+th, td { border-bottom: 1px solid var(--line); padding: .65rem .7rem; text-align: left; vertical-align: top; }
+thead th { background: var(--wash); }
+code { font: .88em ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+pre { padding: .85rem 1rem; background: #edf3f1; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { overflow-wrap: normal; }
+details { border-top: 1px solid var(--line); padding: .7rem 0; }
+summary { cursor: pointer; font-weight: 650; color: var(--accent); }
+.evidence td:last-child { min-width: 154px; }
+.evidence td a { margin-right: .5rem; }
+@media (max-width: 650px) { .cards, .media { grid-template-columns: minmax(0, 1fr); } .wrap, main { width: calc(100% - 24px); } .table-wrap table { min-width: 540px; } }
+@media print { .hero { color: var(--ink); background: white; padding: .5rem 0; } .meta { color: var(--muted); } nav { display: none; } main { width: 100%; } section { border: 0; padding: 0; } figure, tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="meta">交付质量 Harness · E003 · 2026-11-30</p>
+    <h1>Playwright 组件研究报告</h1>
+    <p>评估 Playwright 在 AI 软件交付中的角色，覆盖浏览器回归、用户会话转换、断言与取证。以 E003 的本地 Chromium 实验为证据。</p>
+  </div>
+</header>
+<nav aria-label="报告目录">
+  <div class="wrap">
+    <a href="#overview">研究总览</a><a href="#research">调研细项</a><a href="#experiment">实验方法与结果</a>
+    <a href="#gaps">能力覆盖与缺口</a><a href="#decision">选型决策</a>
+    <a href="#reproduce">复现说明</a><a href="#evidence">证据索引</a>
+  </div>
+</nav>
+<main>
+<section id="overview">
+  <h2>研究总览</h2>
+  <div class="cards">
+    <div class="card"><strong>已验证 · 两轮各 5 / 5</strong>Chromium 下完成 CRUD 和模拟 503 场景。新增与删除有额外的 API 后置检查。</div>
+    <div class="card"><strong>项目决策 · 限定采用</strong>用于 E003 的本地浏览器验证与证据采集。</div>
+    <div class="card warn"><strong>主要缺口 · 缺陷对照与 CI</strong>历史缺陷前后对照、独立 CI、真实会话转换和调度链路仍待试验。</div>
+  </div>
+  <p><strong>研究目标。</strong>判断 Playwright 能否把已定义的用户旅程变成可重复执行、可判定和可追溯的交付检查。关注自动化浏览器是否完整走过页面与 API，以及哪些场景需要额外的采集、构建和后端能力。</p>
+  <p><strong>证据划分。</strong>本报告将 E003 实测、官方资料和待验证的系统组合分列。研究日期为 2026-11-30。E003 覆盖本地合成数据和单浏览器，无生产会话或 Agent Team 对照。<a href="../openhands/report.html">OpenHands 组件研究</a> · <a href="../../../radar/index.html">技术雷达</a></p>
+</section>
+
+<section id="research">
+  <h2>调研细项</h2>
+  <div class="subsection" id="replay">
+  <h3>受控浏览器录制与可执行回放</h3>
+  <p>录制者在受控浏览器中操作一次，工具保留元素定位和动作。回放时打开候选版本，浏览器重新执行这些动作。测试人员补上初始数据和业务断言，就能把录制初稿变成 CI 用例。</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="开源录制与回放方案">
+    <table>
+      <thead><tr><th scope="col">方案</th><th scope="col">写下什么</th><th scope="col">怎样用</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Playwright Codegen</th><td>录制受控浏览器动作，生成可编辑测试代码，也支持添加部分页面断言。</td><td>适合把操作变成可维护的回归脚本。E003 的脚本按场景编写，Codegen 属于资料调研。<a href="https://playwright.dev/python/docs/codegen">Codegen 文档</a></td></tr>
+        <tr><th scope="row">Chrome Recorder + Puppeteer Replay</th><td>Chrome DevTools 录制用户流并导出 JSON。</td><td>Recorder 或开源 CLI 重跑动作。<a href="https://developer.chrome.com/docs/devtools/recorder/overview">Recorder</a> · <a href="https://github.com/puppeteer/replay">Puppeteer Replay</a></td></tr>
+        <tr><th scope="row">Selenium IDE</th><td>录制浏览器动作，保存为可编辑的项目。</td><td>可以从 IDE 回放，适合先快速录制一条流程。<a href="https://www.selenium.dev/documentation/ide/">Selenium IDE</a></td></tr>
+        <tr><th scope="row">Cypress Studio</th><td>把点击、输入、选择记录为 Cypress 测试，支持手动断言。</td><td>适合已有 Cypress 套件。AI 推荐断言需要 Cloud 连接。<a href="https://docs.cypress.io/app/guides/cypress-studio">Studio 文档</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>同一条操作能否复现，还取决于从哪个身份和数据状态出发、元素如何定位、异步结果如何等待。HAR 可以为指定请求提供录制的响应，适合验证页面怎样呈现错误或空状态。验证保存、权限或任务副作用时，应让应用后端实际执行。<a href="https://playwright.dev/python/docs/mock">Playwright 网络 Mock 与 HAR</a></p>
+  </div>
+  <div class="subsection" id="customer">
+  <h3>真实客户会话与回归用例沉淀</h3>
+  <p>生产侧可用 rrweb、OpenReplay、PostHog 或 Sentry Replay 记录客户会话。Playwright 负责受控浏览器中的录制、重跑和断言。客户会话保留当时的动作和页面变化，有助于找出问题发生在哪一步。要在新版上重复执行，还需重建数据、角色、功能开关和触发条件。<a href="https://rrweb.com/docs/">rrweb</a> · <a href="https://github.com/openreplay/openreplay">OpenReplay</a> · <a href="https://posthog.com/docs/session-replay/how-to-watch-recordings">PostHog 会话筛选</a> · <a href="https://sentry.io/product/session-replay/">Sentry Replay</a></p>
+  <div class="flow" aria-label="从客户会话到回归证据的概念流程">
+    <span>采集脱敏会话</span><span class="arrow" aria-hidden="true">→</span><span>挑选代表路径</span><span class="arrow" aria-hidden="true">→</span>
+    <span>补齐数据、操作与断言</span><span class="arrow" aria-hidden="true">→</span><span>重跑旧版与候选版</span><span class="arrow" aria-hidden="true">→</span><span>保存证据</span>
+  </div>
+  <p class="note">概念流程。E003 实测从可执行用例开始。</p>
+  <ul>
+    <li><strong>场景来源与采样。</strong>先用验收条件保住关键成功路径，再从成功漏斗、异常会话、客服工单与历史回归中取样。按角色、初始数据、功能开关、错误类型和任务状态去重，优先保留高频或高影响场景。低频的重试、重复投递、空数据和边界条件可主动构造。</li>
+    <li><strong>Golden Case 的选择。</strong>选择已知正确的关键流程，保存可执行步骤、测试数据和应保持成立的业务断言。例如同样的表单操作在已知良好构建和候选构建中都能创建菜品并从 API 查到。</li>
+    <li><strong>Bad Case 的修复判定。</strong>测试始终断言修复后的正确行为。同一脚本和数据在旧版应因已知业务问题失败，在候选版应通过。E003 的 503 案例主动模拟故障并验证页面保护行为。旧版失败、新版通过的历史产品缺陷对照仍待实测。</li>
+    <li><strong>会话、用例与证据存储。</strong>可以用 <code>case_id</code> 做查询入口。Git 保存测试脚本、脱敏数据和断言，受控对象存储保存会话与运行产物，索引用 <code>session_id</code>、<code>case_id</code>、<code>run_id</code>、<code>build_sha</code> 与后端 <code>trace_id</code> 串联。正式采集时应用端先屏蔽敏感输入，并在测试环境用测试账号重建身份。E003 已有本地文件索引，生产存储与采集管线仍为设计方案。</li>
+  </ul>
+  <p><strong>Keploy 状态更新。</strong>早期调研时官方标记 UI Replay Runner 尚未发布。本次复核文档列出 <code>keploy ui run</code> 自 v3.9.24 起以 Beta 提供，可以对录制的 mocks 执行 Playwright 回放。E003 未试用此能力。<a href="https://keploy.io/docs/ui-capture/features/">Keploy 功能可用性</a></p>
+  <h4>在后端、调度和 Agent 项目中的适用范围</h4>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="不同项目的验证入口">
+    <table>
+      <thead><tr><th scope="col">项目</th><th scope="col">回放的输入</th><th scope="col">判定依据</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">纯后端</th><td>固定数据后重发 HTTP 或事件序列。用契约和状态化输入扩展覆盖。</td><td>检查响应、业务数据和副作用。<a href="https://goreplay.org/docs/">GoReplay</a> · <a href="https://docs.pact.io/">Pact</a> · <a href="https://schemathesis.readthedocs.io/en/stable/guides/stateful-testing/">Schemathesis</a></td></tr>
+        <tr><th scope="row">页面配置并触发调度</th><td>在页面配置，再通过受控触发器执行，记录逻辑时间、事件 ID 与任务 ID。</td><td>等待可观察的任务终态，核对重跑是否重复写入。需要关联页面、请求与 Worker 的日志或 Trace。<a href="https://docs.temporal.io/workflow-definition">Temporal 工作流历史约束</a> · <a href="https://opentelemetry.io/docs/languages/js/getting-started/browser/">OpenTelemetry 浏览器端</a></td></tr>
+        <tr><th scope="row">Agent 项目</th><td>固定任务、工具接口、工作区和依赖。需要重复验证编排时使用受控工具响应。</td><td>检查交付物、工具副作用和恢复行为。网页入口仍可用 Playwright，模型调用结果按业务目标评估。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>单元测试负责快速覆盖规则、计算和分支。浏览器 E2E 适合验证涉及页面、网络与业务状态的关键旅程。两者的结果可以一起进入 Verification Pack。</p>
+  </div>
+  <div class="subsection" id="code">
+  <h3>浏览器上下文、业务断言与 API 后置检查</h3>
+  <p><code>test_crud.py</code> 定义五条用例。pytest 自动读取同目录的 <code>conftest.py</code>，通过同名参数 <code>page_context</code> 注入页面。<code>browser</code> 在同一 pytest 会话共享，<code>app_url</code> 和 <code>page_context</code> 按用例新建。前者给每条测试一份独立的内存状态，后者隔离浏览器存储并采集证据。<code>case_metadata</code> 已定义且由新增用例声明，但当前没有将其内容写进运行证据。<a href="../../../../experiments/e003-playwright-crud/playwright/test_crud.py">逐行注释的测试源码</a> · <a href="../../../../experiments/e003-playwright-crud/playwright/conftest.py">逐行注释的 Fixture 源码</a></p>
+  <pre><code>dish_row = row(page, "麻婆豆腐")                   # 定位包含该菜名的表格行
+expect(dish_row).to_be_visible()                   # 等待该行出现
+expect(dish_row).to_contain_text("¥32.00")          # 检查页面显示的价格
+response = page.request.get("/api/dishes?search=麻婆豆腐")
+expect(response).to_be_ok()                         # 检查 HTTP 2xx
+assert response.json()["items"][0]["name"] == "麻婆豆腐"  # 校验已取得的响应体</code></pre>
+  <p>页面断言会在超时前自动等待和重查，适合请求驱动的 UI 更新。普通 Python <code>assert</code> 检查当前值。后台任务需要用任务查询接口轮询可验证的终态。Playwright 的网页时钟可控制前端定时器，服务端调度需要自己的时间与触发机制。<a href="https://playwright.dev/python/docs/test-assertions">Python 断言</a> · <a href="https://playwright.dev/python/docs/api-testing">API 前置与后置验证</a> · <a href="https://playwright.dev/python/docs/clock">Clock</a></p>
+  <p>对于生成更多测试，Playwright Test 的 Planner、Generator 和 Healer 可用于探索流程、起草用例和尝试修复测试。接入独立门禁时应固定已经审查的断言和数据，单独评审测试改动。E003 使用 Python Playwright 和 pytest，自行管理测试执行与取证。<a href="https://playwright.dev/docs/test-agents">Playwright Test Agents</a></p>
+  </div>
+  <div class="subsection" id="capture">
+  <h3>运行取证与采集时机</h3>
+  <p><code>page_context</code> 的 <code>yield page, context</code> 划分准备和清理两个阶段。前半段创建页面、启用录像和 Trace，后半段在测试结束时保存证据。断言失败后，只要页面和浏览器仍可用，pytest 也会执行后半段。</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Playwright 证据生成条件">
+    <table>
+      <thead><tr><th scope="col">产物</th><th scope="col">当前代码在何时采集</th><th scope="col">如何使用</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">PNG</th><td>测试结束后调用 <code>page.screenshot(full_page=True)</code>，保留最终完整页面。</td><td>快速查看页面结果或错误现场。<a href="https://playwright.dev/python/docs/screenshots">截图 API</a></td></tr>
+        <tr><th scope="row">WebM</th><td><code>record_video_dir</code> 启用页面录制，关闭上下文时保存。</td><td>直接看浏览器里的操作过程。<a href="https://playwright.dev/python/docs/videos">视频 API</a></td></tr>
+        <tr><th scope="row">Trace ZIP</th><td><code>context.tracing.start()</code> 开始采集，<code>stop()</code> 打包。包含操作、DOM 快照、截图帧与网络记录。</td><td>在 Trace Viewer 逐步定位问题。底层 Context Trace 的断言判定以 pytest 结果为准。<a href="https://playwright.dev/python/docs/api/class-tracing">Tracing API</a> · <a href="https://playwright.dev/python/docs/trace-viewer">Trace Viewer</a></td></tr>
+        <tr><th scope="row">Python / JSON</th><td><code>test_crud.py</code> 是可执行用例。<code>pytest-session.json</code> 在会话结束时写入。</td><td>重跑时执行 Python 用例。摘要只记录退出状态和 Python、pytest 版本。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>启动阶段如果没有创建页面，就没有该用例的页面证据。浏览器崩溃或截图、Trace 保存中途报错，也可能让后续的录像落盘中断。本次成功批次的五条用例均有完整的三类原始文件。</p>
+  </div>
+</section>
+
+<section id="experiment">
+  <h2>实验方法与结果</h2>
+  <p><strong>对象与环境。</strong>自建餐厅菜品管理应用，提供同源页面与内存 HTTP API。使用 macOS Apple Silicon、Python 3.10.10、Playwright Python 1.60.0、pytest 9.0.3、Chromium 148.0.7778.96。视口 1280 × 900，语言 zh-CN。<a href="#reproduce">复现命令</a></p>
+  <p><strong>实验假设与验收标准。</strong>固定初始数据，用程序重做用户操作。用页面状态判定用户看到的结果，用后置 API 核对新增与删除，用模拟 503 检查提交失败反馈。用例按判定结果出具 pytest 结论，并保留可追溯的原始浏览器证据。<a href="../../../../experiments/e003-playwright-crud/cases/cases.yaml">用例定义</a></p>
+  <div class="flow" aria-label="E003 实验执行流程">
+    <span>固定初始数据</span><span class="arrow" aria-hidden="true">→</span><span>Chromium 执行用户动作</span><span class="arrow" aria-hidden="true">→</span>
+    <span>页面和 API 断言</span><span class="arrow" aria-hidden="true">→</span><span>归档 pytest 结果与浏览器证据</span>
+  </div>
+  <p class="note">概念流程。修正后的两轮为每条用例启动本地服务和临时浏览器上下文。没有修复前后的产品缺陷基线。首次失败记录反映运行环境和测试脚本问题。</p>
+  <div class="subsection" id="demo">
+  <h3>代表性运行证据 · 新增菜品</h3>
+  <div class="media">
+    <figure>
+      <video controls preload="metadata" playsinline aria-label="新增菜品的 Playwright 原始录像" src="../../../../artifacts/playwright-e003-20261130/create-dish.webm"></video>
+      <figcaption>原始视频 · Chromium 中打开菜品页、填写、保存并筛选。自动执行仅录下约 1.24 秒，逐步查看可打开 Trace。<a href="../../../../artifacts/playwright-e003-20261130/create-dish.webm">打开 WebM</a></figcaption>
+    </figure>
+    <figure>
+      <a href="../../../../artifacts/playwright-e003-20261130/create-dish.png"><img src="../../../../artifacts/playwright-e003-20261130/create-dish.png" alt="新增麻婆豆腐后，页面显示菜品已创建，列表价格为 ¥32.00，状态为在售"></a>
+      <figcaption>原始截图 · 成功提示与列表结果均可见。点击查看原图。</figcaption>
+    </figure>
+  </div>
+  <p class="note">来源是本地被测应用，批次为 <code>run-20261130-commented</code>。采集时间、调用方式、页面 ID 和校验值可在台账核对。<a href="#run-commented">本批次原始证据</a> · <a href="../../../../experiments/e003-playwright-crud/artifacts/evidence-index.json">证据台账</a></p>
+  </div>
+  <div class="subsection" id="cases">
+  <h3>五条用例与判定结果</h3>
+  <p>用例打开真实 Chromium，访问本地餐厅菜品管理应用。通过的两轮中，每条测试从固定的四条菜品数据独立启动。下面的行为来自测试源码与原始网络 Trace。<a href="../../../../experiments/e003-playwright-crud/app.py">服务端</a> · <a href="../../../../experiments/e003-playwright-crud/frontend/app.js">前端交互逻辑</a></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="五条测试用例及证据">
+    <table>
+      <thead><tr><th scope="col">Case 与动作</th><th scope="col">断言与观测</th><th scope="col">覆盖边界</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">新增菜品<br><code>test_create_dish</code></th><td>填“麻婆豆腐”、主菜、32 元、在售并保存，再按名称筛选。检查成功提示、列表价格和在售状态。额外调用 GET 检查 2xx 和返回名称。Trace 记录 POST 201。<a href="#case-create">原始证据</a></td><td>后置 API 检查名称，金额和状态由页面断言覆盖。</td></tr>
+        <tr><th scope="row">编辑菜品<br><code>test_edit_dish</code></th><td>打开“宫保鸡丁”的编辑表单，价格改为 42 元并设为售罄。检查编辑标题、列表值和成功提示。Trace 记录 PUT 200。<a href="#case-edit">原始证据</a></td><td>更新后的列表由真实后端加载。用例没有单独调用详情 API 断言。</td></tr>
+        <tr><th scope="row">筛选与分页信息<br><code>test_filter_and_pagination</code></th><td>确认初始显示第 1 / 2 页，筛选主菜后检查结果数为 2、两条主菜可见、扬州炒饭不可见。<a href="#case-filter">原始证据</a></td><td>这里检查初始分页信息和分类过滤。下一页操作由删除用例执行，上一页及筛选后的页数未单独断言。</td></tr>
+        <tr><th scope="row">跨页删除<br><code>test_delete_dish</code></th><td>翻到第二页，接受“桂花酒酿”的删除确认。检查目标行不可见、GET 详情返回 404。Trace 记录 DELETE 200 和后置 GET 404。<a href="#case-delete">原始证据</a></td><td>覆盖确认删除路径。取消、弹窗文案和删完末页后的页码均未断言。</td></tr>
+        <tr><th scope="row">模拟 503<br><code>test_bad_case_server_error_keeps_form_data</code></th><td>拦截提交请求并返回 503，检查错误提示、菜品名称仍在输入框、列表无临时菜品。<a href="#case-503">原始证据</a></td><td>故障由浏览器注入，真实 POST 未发送。只直接断言名称保留。真实后端故障、全部字段保留、恢复后重试和持久化副作用待测。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>本实验采用 pytest 断言、真实浏览器和原始 Trace 交叉核对，新增和删除还有后置 API 证据。应用由 Codex 构建，未安排独立人工 Reviewer，也未测缺陷召回率或浏览器覆盖率。</p>
+  </div>
+  <h3>失败、恢复与重复运行</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="失败与恢复">
+    <table>
+      <thead><tr><th scope="col">阶段</th><th scope="col">观察</th><th scope="col">恢复结果</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">浏览器启动</th><td>当前受限环境拒绝 Chromium 的 macOS Mach port 注册。5 条均在 setup 报错，耗时 1.21 秒，没有进入网页。本次整理没有找到可单独对应这次启动失败的产物目录。</td><td>经授权后使用本地 Chromium 成功进入应用。</td></tr>
+        <tr><th scope="row">首次进入网页</th><td>新增与编辑的标签定位匹配多个控件。删除用例在第一页查找第二页的菜品并超时。</td><td>改用稳定的表单控件 ID，删除前翻页，并让每条测试独立启动服务。首轮失败 Trace 仍可查。<a href="#run-first">首轮产物</a></td></tr>
+        <tr><th scope="row">更正后复跑</th><td>5 条全部通过，用时 2.96 秒。</td><td>补齐代码注释后再次执行，5 条全部通过，用时 2.91 秒。两轮均生成截图、视频和 Trace。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>首次进入浏览器共 2 条通过、3 条失败，pytest 用时 35.85 秒。更正测试后两次各通过 5 条。计时取自历史终端输出，样本不足以判断长时间运行稳定性、测试成本或缺陷召回率。无模型 API 或外部服务费用记录。<a href="#run-first">首轮结果</a> · <a href="#run-stable">修正后复跑</a> · <a href="#run-commented">补注释后复跑</a></p>
+</section>
+
+<section id="gaps">
+  <h2>能力覆盖与缺口</h2>
+  <p>覆盖按 <strong>已实测、部分实测、仅资料、待组合验证</strong> 标注。以下顺序反映对本项目决策的影响。优先项指扩大使用范围前最需要补齐的证据。</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="能力覆盖、缺口与验证建议">
+    <table>
+      <thead><tr><th scope="col">能力</th><th scope="col">当前覆盖</th><th scope="col">缺口与下一步验证</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">用户操作、定位和断言</th><td>已实测。Chromium 下的表单动作、筛选、翻页、确认弹窗，以及页面与 API 检查。</td><td>继续覆盖取消删除、末页删除后的页码、筛选后的分页和完整表单保留。<a href="#cases">E003 用例结果</a></td></tr>
+        <tr><th scope="row">历史缺陷的修复判定</th><td>部分实测。模拟 503 验证了错误反馈和名称保留。</td><td><strong>优先。</strong>用同一脚本和固定数据确认旧版在目标断言处失败、修复版通过，并保存两版证据。<a href="#customer">Bad Case 设计</a></td></tr>
+        <tr><th scope="row">CI 执行、隔离与报告</th><td>部分实测。本机 pytest 连续两轮通过，原始证据可索引。</td><td><strong>优先。</strong>在隔离 CI 重跑，检验首轮失败与重试结果是否分别记录，以及失败时证据能否归档。并行、分片与波动率留到扩大用例量时评估。<a href="https://playwright.dev/python/docs/ci">CI</a> · <a href="https://playwright.dev/python/docs/test-runners">pytest 集成</a></td></tr>
+        <tr><th scope="row">真实用户会话回放</th><td>仅资料。已调研生产会话采集和回放候选，E003 使用合成用例。</td><td><strong>优先于引入真实流量。</strong>先采集一条内部会话，确认能脱敏、复原初始状态并转成可维护脚本。生产遇到的失败需与测试端及后端日志关联。<a href="../../workflows/session-to-regression/README.md">组合方案</a></td></tr>
+        <tr><th scope="row">Codegen 与测试生成</th><td>仅资料。五条 Python 用例独立编写。</td><td>录制一条受控流程，比较初稿和规范化脚本的定位、等待与断言。Planner、Generator、Healer 另行评估断言保真。<a href="https://playwright.dev/python/docs/codegen">Codegen</a> · <a href="https://playwright.dev/docs/test-agents">Test Agents</a></td></tr>
+        <tr><th scope="row">HAR、依赖隔离与异常恢复</th><td>部分实测。单个 POST 的 503 通过 <code>page.route()</code> 注入。</td><td>补做 HAR 录制与回放、匹配失败、超时后重试和真实后端故障。确认 mock 与真实联调分别能发现哪类问题。<a href="https://playwright.dev/python/docs/mock">网络 Mock</a></td></tr>
+        <tr><th scope="row">认证、角色与多用户</th><td>部分实测。隔离了每例的 BrowserContext，应用没有登录。</td><td>用两个隔离测试身份验证允许与拒绝路径，并确认状态复用不会串用权限。<a href="https://playwright.dev/python/docs/auth">认证与 storage state</a></td></tr>
+        <tr><th scope="row">跨浏览器与设备</th><td>部分实测。只运行了 macOS 上的无头 Chromium，固定桌面视口。</td><td>在 Firefox、WebKit 和移动视口跑同一关键流程，区分应用兼容问题和环境问题。<a href="https://playwright.dev/python/docs/browsers">浏览器</a> · <a href="https://playwright.dev/python/docs/emulation">设备模拟</a></td></tr>
+        <tr><th scope="row">视觉回归与可访问性</th><td>部分实测。截图用于取证，角色用于定位。</td><td>为关键状态建立可比较的视觉基线，验证差异定位。另用键盘路径和 ARIA 快照检查可访问行为。<a href="https://playwright.dev/docs/test-snapshots">视觉比较</a> · <a href="https://playwright.dev/python/docs/aria-snapshots">ARIA 快照</a></td></tr>
+        <tr><th scope="row">异步任务、后端副作用与 Agent 交接</th><td>待组合验证。E003 验证同步内存 API，无队列、真实数据库或 Agent Team 对比。</td><td>让一次页面操作触发受控任务，通过任务 ID 查到终态，检查重复触发只产生一次业务副作用，再验证候选构建由 Agent 交给独立验证端。<a href="../../workflows/independent-delivery-verification/README.md">独立验证组合</a> · <a href="https://playwright.dev/python/docs/clock">网页时钟控制</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="decision">
+  <h2>选型决策</h2>
+  <div class="card"><strong>沿用限定采用</strong>E003 本地验证使用 Playwright 执行浏览器动作和断言。其截图、WebM、Trace 和 pytest 摘要可作为同类受控试验的证据格式参考。</div>
+  <p><strong>依据。</strong>核心 CRUD 和故障保护用例可重复执行。新增与删除同时具备页面与 API 证据。首轮定位和分页失败也能从原始 Trace 查明原因。<a href="#experiment">实验记录</a></p>
+  <p><strong>职责边界。</strong>客户会话由产品侧采集，初始状态和业务断言由验证端定义。单 Agent 或 Agent Team 提供候选构建，验证端用相同脚本与数据判定。后台状态、任务和业务副作用挂接各自的验证接口。<a href="../../workflows/session-to-regression/README.md">会话到回归</a> · <a href="../../workflows/independent-delivery-verification/README.md">独立交付验证</a></p>
+  <p><strong>扩大使用范围的评审依据。</strong>先补齐已知缺陷的修复前后对照和隔离 CI 重复运行，再评估是否接入阻断合并的门禁。真实会话转换、跨浏览器、视觉和可访问性按各自的场景试验单独判断。当前报告改版沿用已有实测，不改变技术雷达状态。<a href="#gaps">缺口清单</a> · <a href="../../decision-log.md">项目决策记录</a></p>
+</section>
+
+<section id="reproduce">
+  <h2>复现与清理</h2>
+  <p>实测环境为 macOS Apple Silicon、Python <strong>3.10.10</strong>、Playwright Python <strong>1.60.0</strong>、pytest <strong>9.0.3</strong>、Chromium <strong>148.0.7778.96</strong>（Playwright 浏览器修订号 1223），视口 1280 × 900，语言环境 zh-CN。使用本地 Python 进程、合成数据和临时浏览器上下文，无模型 API 调用或外部服务费用记录。原试验从仓库内的 E003 目录运行，容器内复现未试。<a href="https://github.com/microsoft/playwright-python">Playwright Python 项目</a></p>
+  <pre><code>cd experiments/e003-playwright-crud
+python3 -m pip install playwright==1.60.0 pytest==9.0.3
+python3 -m playwright install chromium
+E003_RUN_ID="run-local-$(date +%Y%m%d-%H%M%S)" python3 -m pytest -q playwright/test_crud.py
+python3 -m playwright show-trace artifacts/runs/run-20261130-commented/test_create_dish.trace.zip</code></pre>
+  <p>上面前两条 Python 命令供新环境安装使用，原试验使用已安装的依赖。在新的 checkout 中，将最后一条命令的目录换成刚生成的 Run ID。需要自己点页面时可用 <code>python3 app.py --port 4183</code> 启动，然后访问 <code>http://127.0.0.1:4183/</code>。用 <kbd>Ctrl+C</kbd> 停止手动启动的应用。自动测试由 Fixture 关闭浏览器上下文并终止服务子进程。新运行请使用不同的 Run ID 以保留历史证据。<a href="../../../../experiments/e003-playwright-crud/README.md">完整运行入口</a></p>
+</section>
+
+<section id="evidence">
+  <h2>证据与产物索引</h2>
+  <ul>
+    <li><a href="../../../../experiments/e003-playwright-crud/README.md">E003 实验入口</a> · <a href="../../../../experiments/e003-playwright-crud/cases/cases.yaml">用例用途与预期</a> · <a href="../../../../experiments/e003-playwright-crud/playwright/test_crud.py">可执行用例</a> · <a href="../../../../experiments/e003-playwright-crud/playwright/conftest.py">Fixture 与采集配置</a></li>
+    <li><a href="../../../../experiments/e003-playwright-crud/frontend/index.html">页面模板</a> · <a href="../../../../experiments/e003-playwright-crud/frontend/styles.css">样式</a> · <a href="../../../../experiments/e003-playwright-crud/frontend/app.js">浏览器逻辑</a> · <a href="../../../../experiments/e003-playwright-crud/app.py">本地 HTTP 服务与初始数据</a></li>
+    <li><a href="../../../../experiments/e003-playwright-crud/artifacts/evidence-index.json">机器可读证据台账</a>。按 <code>run_id</code> 和 <code>case_id</code> 查询，包含 15 组截图、录像、Trace 对应关系与 SHA-256。录像名通过 Trace 中的 <code>pageId</code> 对应到用例。</li>
+  </ul>
+  <p><a href="../../../../artifacts/playwright-e003-20261130/README.md">Git 归档选样与校验值</a>收录本页内嵌的原始截图及视频。</p>
+  <p class="note">下表为本机运行证据，保存在原有、本地忽略的 <code>artifacts/runs/</code> 路径。跨机器分享时应一起提供证据，或按复现步骤重新生成。表中的计时来自历史 pytest 终端输出。</p>
+  <details id="run-first">
+    <summary>首次进入浏览器 · 2 通过 / 3 失败 · 35.85 秒</summary>
+    <p class="note"><code>browser-first-attempt</code> · 2026-11-30 00:15（北京时间，首条 Trace） · <a href="../../../../experiments/e003-playwright-crud/artifacts/pytest-session.json">原始会话 JSON</a></p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="首次进入浏览器证据">
+      <table class="evidence">
+        <thead><tr><th scope="col">用例</th><th scope="col">结果</th><th scope="col">原始产物</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">新增菜品</th><td>失败 · Error</td><td><a href="../../../../experiments/e003-playwright-crud/artifacts/runs/video/page@ec1098c9888aae092815b14e8ae83ea2.webm" aria-label="新增菜品视频">视频</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/test_create_dish.png" aria-label="新增菜品截图">截图</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/test_create_dish.trace.zip" aria-label="新增菜品Trace">Trace</a></td></tr>
+            <tr><th scope="row">编辑菜品</th><td>失败 · Error</td><td><a href="../../../../experiments/e003-playwright-crud/artifacts/runs/video/page@bfef4f650987f58303290531d04c8e35.webm" aria-label="编辑菜品视频">视频</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/test_edit_dish.png" aria-label="编辑菜品截图">截图</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/test_edit_dish.trace.zip" aria-label="编辑菜品Trace">Trace</a></td></tr>
+            <tr><th scope="row">筛选和分页信息</th><td>通过</td><td><a href="../../../../experiments/e003-playwright-crud/artifacts/runs/video/page@6c4b00c011732da9c01622ba29147f51.webm" aria-label="筛选和分页信息视频">视频</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/test_filter_and_pagination.png" aria-label="筛选和分页信息截图">截图</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/test_filter_and_pagination.trace.zip" aria-label="筛选和分页信息Trace">Trace</a></td></tr>
+            <tr><th scope="row">跨页删除菜品</th><td>失败 · TimeoutError</td><td><a href="../../../../experiments/e003-playwright-crud/artifacts/runs/video/page@59b9496f1f96c9b82e714ac506ff9cda.webm" aria-label="跨页删除菜品视频">视频</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/test_delete_dish.png" aria-label="跨页删除菜品截图">截图</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/test_delete_dish.trace.zip" aria-label="跨页删除菜品Trace">Trace</a></td></tr>
+            <tr><th scope="row">模拟 503 后保留输入</th><td>通过</td><td><a href="../../../../experiments/e003-playwright-crud/artifacts/runs/video/page@026d26364f579d799540c10ff61ff421.webm" aria-label="模拟 503 后保留输入视频">视频</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/test_bad_case_server_error_keeps_form_data.png" aria-label="模拟 503 后保留输入截图">截图</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/test_bad_case_server_error_keeps_form_data.trace.zip" aria-label="模拟 503 后保留输入Trace">Trace</a></td></tr>
+          </tbody>
+      </table>
+    </div>
+  </details>
+  <details id="run-stable">
+    <summary>修正后复跑 · 5 通过 / 0 失败 · 2.96 秒</summary>
+    <p class="note"><code>run-20261130-01</code> · 2026-11-30 00:31（北京时间，首条 Trace） · <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/pytest-session.json">原始会话 JSON</a></p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="修正后复跑证据">
+      <table class="evidence">
+        <thead><tr><th scope="col">用例</th><th scope="col">结果</th><th scope="col">原始产物</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">新增菜品</th><td>通过</td><td><a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/video/page@b6f749cc47d28106490f54531a541fe5.webm" aria-label="新增菜品视频">视频</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/test_create_dish.png" aria-label="新增菜品截图">截图</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/test_create_dish.trace.zip" aria-label="新增菜品Trace">Trace</a></td></tr>
+            <tr><th scope="row">编辑菜品</th><td>通过</td><td><a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/video/page@f1a70c45c39a9d7a0ed2d37e5d681831.webm" aria-label="编辑菜品视频">视频</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/test_edit_dish.png" aria-label="编辑菜品截图">截图</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/test_edit_dish.trace.zip" aria-label="编辑菜品Trace">Trace</a></td></tr>
+            <tr><th scope="row">筛选和分页信息</th><td>通过</td><td><a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/video/page@4b76d9dfc8f24899f52b9aee97633b59.webm" aria-label="筛选和分页信息视频">视频</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/test_filter_and_pagination.png" aria-label="筛选和分页信息截图">截图</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/test_filter_and_pagination.trace.zip" aria-label="筛选和分页信息Trace">Trace</a></td></tr>
+            <tr><th scope="row">跨页删除菜品</th><td>通过</td><td><a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/video/page@fb3019c75ce8549062c1c38a03c10715.webm" aria-label="跨页删除菜品视频">视频</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/test_delete_dish.png" aria-label="跨页删除菜品截图">截图</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/test_delete_dish.trace.zip" aria-label="跨页删除菜品Trace">Trace</a></td></tr>
+            <tr><th scope="row">模拟 503 后保留输入</th><td>通过</td><td><a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/video/page@8fe258d00e38bdecddb11a5e963e0663.webm" aria-label="模拟 503 后保留输入视频">视频</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/test_bad_case_server_error_keeps_form_data.png" aria-label="模拟 503 后保留输入截图">截图</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-01/test_bad_case_server_error_keeps_form_data.trace.zip" aria-label="模拟 503 后保留输入Trace">Trace</a></td></tr>
+          </tbody>
+      </table>
+    </div>
+  </details>
+  <details id="run-commented" open>
+    <summary>补齐注释后复跑 · 5 通过 / 0 失败 · 2.91 秒</summary>
+    <p class="note"><code>run-20261130-commented</code> · 2026-11-30 14:25（北京时间，首条 Trace） · <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/pytest-session.json">原始会话 JSON</a></p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="补齐注释后复跑证据">
+      <table class="evidence">
+        <thead><tr><th scope="col">用例</th><th scope="col">结果</th><th scope="col">原始产物</th></tr></thead>
+        <tbody>
+            <tr id="case-create"><th scope="row">新增菜品</th><td>通过</td><td><a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/video/page@561705cc8ffa535bf27780ff237fd792.webm" aria-label="新增菜品视频">视频</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/test_create_dish.png" aria-label="新增菜品截图">截图</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/test_create_dish.trace.zip" aria-label="新增菜品Trace">Trace</a></td></tr>
+            <tr id="case-edit"><th scope="row">编辑菜品</th><td>通过</td><td><a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/video/page@fabf7361e3547f3139ddb62f53eef9a9.webm" aria-label="编辑菜品视频">视频</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/test_edit_dish.png" aria-label="编辑菜品截图">截图</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/test_edit_dish.trace.zip" aria-label="编辑菜品Trace">Trace</a></td></tr>
+            <tr id="case-filter"><th scope="row">筛选和分页信息</th><td>通过</td><td><a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/video/page@ba657b5376eb766c4e4992d070a3f173.webm" aria-label="筛选和分页信息视频">视频</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/test_filter_and_pagination.png" aria-label="筛选和分页信息截图">截图</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/test_filter_and_pagination.trace.zip" aria-label="筛选和分页信息Trace">Trace</a></td></tr>
+            <tr id="case-delete"><th scope="row">跨页删除菜品</th><td>通过</td><td><a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/video/page@0681cbac924a330c67519b8071e7a87c.webm" aria-label="跨页删除菜品视频">视频</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/test_delete_dish.png" aria-label="跨页删除菜品截图">截图</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/test_delete_dish.trace.zip" aria-label="跨页删除菜品Trace">Trace</a></td></tr>
+            <tr id="case-503"><th scope="row">模拟 503 后保留输入</th><td>通过</td><td><a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/video/page@55ef3dacd2a8bc472aefbdde5789dd2e.webm" aria-label="模拟 503 后保留输入视频">视频</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/test_bad_case_server_error_keeps_form_data.png" aria-label="模拟 503 后保留输入截图">截图</a> <a href="../../../../experiments/e003-playwright-crud/artifacts/runs/run-20261130-commented/test_bad_case_server_error_keeps_form_data.trace.zip" aria-label="模拟 503 后保留输入Trace">Trace</a></td></tr>
+          </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+</main>
+</body>
+</html>

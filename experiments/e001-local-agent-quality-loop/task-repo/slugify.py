@@ -3,4 +3,5 @@ import re
 
 def slugify(value: str) -> str:
     value = value.strip().lower()
-    return re.sub(r"\\s+", "-", value)
+    value = re.sub(r"\s+", "-", value)
+    return value.strip("-")

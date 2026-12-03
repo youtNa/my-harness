@@ -1,0 +1,13 @@
+NAME                            IMAGE                                        COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+my-harness-multica-backend-1    ghcr.io/multica-ai/multica-backend:v0.13.0   "./entrypoint.sh"        backend    2 minutes ago   Up 2 minutes             127.0.0.1:8080->8080/tcp
+my-harness-multica-frontend-1   ghcr.io/multica-ai/multica-web:v0.13.0       "docker-entrypoint.s…"   frontend   2 minutes ago   Up 2 minutes             127.0.0.1:3000->3000/tcp
+my-harness-multica-postgres-1   pgvector/pgvector:pg17                       "docker-entrypoint.s…"   postgres   2 minutes ago   Up 2 minutes (healthy)   5432/tcp
+{"status":"ok","checks":{"db":"ok","migrations":"ok"}}
+
+Web HTTP 200
+ghcr.io/multica-ai/multica-web@sha256:99ad104c2139da15568d071bea2e5807dbcdb7241613704a558f9daad8182af5
+
+ghcr.io/multica-ai/multica-backend@sha256:ff3ce6c2356b4c938f9827a0753df212f36e38c9543dd83d3aabbadc4ee28c9f
+
+pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+

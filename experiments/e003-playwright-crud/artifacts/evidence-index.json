@@ -1,0 +1,818 @@
+{
+  "experiment": "e003-playwright-crud",
+  "path_base": "Directory containing this index",
+  "timezone": "Asia/Shanghai",
+  "notes": [
+    "Counts and elapsed seconds come from the recorded pytest terminal output. The raw session JSON records only exit status and Python/pytest versions.",
+    "The first browser attempt uses the original unversioned paths. The earlier Chromium startup error is described in the HTML report and has no surviving separate run directory.",
+    "Each PNG is mapped by the test filename. Each WebM is mapped to the pageId recorded in trace.trace. Media shows the local task application in automated Chromium.",
+    "Screenshot timestamp is the start of the screenshot call. Video timestamp is the newPage call as a start reference, not a container timestamp. Both are derived from the trace wall-clock origin and monotonic offsets."
+  ],
+  "runs": [
+    {
+      "run_id": "browser-first-attempt",
+      "stats": {
+        "passed": 2,
+        "failed": 3,
+        "pytest_elapsed_seconds": 35.85,
+        "source": "historical pytest terminal output"
+      },
+      "session": {
+        "path": "pytest-session.json",
+        "type": "pytest session summary",
+        "capture_method": "pytest_sessionfinish",
+        "bytes": 155,
+        "sha256": "68c600eeeab35d505aec9a3a76c0f6a4a71bd4dc8a421992e38eb8a555cc20ea"
+      },
+      "cases": [
+        {
+          "case_id": "test_create_dish",
+          "title": "新增菜品",
+          "result": "failed",
+          "trace_errors": [
+            "Error"
+          ],
+          "source_surface": "E003 餐厅菜品管理 / headless Chromium",
+          "page_id": "page@ec1098c9888aae092815b14e8ae83ea2",
+          "evidence": {
+            "trace": {
+              "path": "runs/test_create_dish.trace.zip",
+              "type": "Playwright Trace",
+              "capture_method": "context.tracing.start/stop",
+              "bytes": 251898,
+              "sha256": "6f395b2ea16502f011065edc20aaa75b373789a3934e0b3eb4fa5f2f39ffd1e3",
+              "started_at": "2026-11-30T00:15:36.406+08:00"
+            },
+            "screenshot": {
+              "path": "runs/test_create_dish.png",
+              "type": "原始截图",
+              "capture_method": "page.screenshot(full_page=True)",
+              "bytes": 102249,
+              "sha256": "70102b57272857cace0ee8514269aff1d24ebe1821f19adeb09dc0ea0a1e2f52",
+              "capture_call_started_at": "2026-11-30T00:15:36.854+08:00"
+            },
+            "video": {
+              "path": "runs/video/page@ec1098c9888aae092815b14e8ae83ea2.webm",
+              "type": "原始视频",
+              "capture_method": "browser.new_context(record_video_dir=...) and context.close()",
+              "bytes": 72375,
+              "sha256": "f8335d777c5fb289bcf455098bae9ac8db400d808372257cbdeeb141a957618a",
+              "page_creation_started_at": "2026-11-30T00:15:36.408+08:00"
+            }
+          },
+          "observed_api": [
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "case_id": "test_edit_dish",
+          "title": "编辑菜品",
+          "result": "failed",
+          "trace_errors": [
+            "Error"
+          ],
+          "source_surface": "E003 餐厅菜品管理 / headless Chromium",
+          "page_id": "page@bfef4f650987f58303290531d04c8e35",
+          "evidence": {
+            "trace": {
+              "path": "runs/test_edit_dish.trace.zip",
+              "type": "Playwright Trace",
+              "capture_method": "context.tracing.start/stop",
+              "bytes": 255520,
+              "sha256": "1f3a8be852617a9fa6d4860f4f920a40bf5de62f9f126f25c95254b800dd5021",
+              "started_at": "2026-11-30T00:15:39.528+08:00"
+            },
+            "screenshot": {
+              "path": "runs/test_edit_dish.png",
+              "type": "原始截图",
+              "capture_method": "page.screenshot(full_page=True)",
+              "bytes": 105818,
+              "sha256": "4485750a5c9e77f12e4f047bc13dc8e392f5998a1a30f796670156387dcb95cd",
+              "capture_call_started_at": "2026-11-30T00:15:39.766+08:00"
+            },
+            "video": {
+              "path": "runs/video/page@bfef4f650987f58303290531d04c8e35.webm",
+              "type": "原始视频",
+              "capture_method": "browser.new_context(record_video_dir=...) and context.close()",
+              "bytes": 55356,
+              "sha256": "002f88b504ea665a8bc1dad47af15e5d03f5b1e30eb64bf860cc61ae7733c4d8",
+              "page_creation_started_at": "2026-11-30T00:15:39.529+08:00"
+            }
+          },
+          "observed_api": [
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "case_id": "test_filter_and_pagination",
+          "title": "筛选和分页信息",
+          "result": "passed",
+          "trace_errors": [],
+          "source_surface": "E003 餐厅菜品管理 / headless Chromium",
+          "page_id": "page@6c4b00c011732da9c01622ba29147f51",
+          "evidence": {
+            "trace": {
+              "path": "runs/test_filter_and_pagination.trace.zip",
+              "type": "Playwright Trace",
+              "capture_method": "context.tracing.start/stop",
+              "bytes": 253071,
+              "sha256": "af2aa01abbb26e56e874f6d04312090a97d1be813a5987e7e72c2f5c0f2f84c8",
+              "started_at": "2026-11-30T00:15:39.886+08:00"
+            },
+            "screenshot": {
+              "path": "runs/test_filter_and_pagination.png",
+              "type": "原始截图",
+              "capture_method": "page.screenshot(full_page=True)",
+              "bytes": 91013,
+              "sha256": "c2a4616c991b7d7a6cf60bdbc08a2f623006a338e363ce92f2e962a8255f1297",
+              "capture_call_started_at": "2026-11-30T00:15:40.059+08:00"
+            },
+            "video": {
+              "path": "runs/video/page@6c4b00c011732da9c01622ba29147f51.webm",
+              "type": "原始视频",
+              "capture_method": "browser.new_context(record_video_dir=...) and context.close()",
+              "bytes": 43962,
+              "sha256": "669161268eeca65725fa30a49285f66b563d770d5f78e8cb806b358ab3dde02f",
+              "page_creation_started_at": "2026-11-30T00:15:39.889+08:00"
+            }
+          },
+          "observed_api": [
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3&category=主菜",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "case_id": "test_delete_dish",
+          "title": "跨页删除菜品",
+          "result": "failed",
+          "trace_errors": [
+            "TimeoutError"
+          ],
+          "source_surface": "E003 餐厅菜品管理 / headless Chromium",
+          "page_id": "page@59b9496f1f96c9b82e714ac506ff9cda",
+          "evidence": {
+            "trace": {
+              "path": "runs/test_delete_dish.trace.zip",
+              "type": "Playwright Trace",
+              "capture_method": "context.tracing.start/stop",
+              "bytes": 191404,
+              "sha256": "472a406c202817171a0b8cf5809d54ecdc9f1b8ca1d3f0646c081c2ad8e36a44",
+              "started_at": "2026-11-30T00:15:40.214+08:00"
+            },
+            "screenshot": {
+              "path": "runs/test_delete_dish.png",
+              "type": "原始截图",
+              "capture_method": "page.screenshot(full_page=True)",
+              "bytes": 99844,
+              "sha256": "5a49198c0d5513a79c0f8ae234aa1e4ce21724157f176bef34e33dc600162b8f",
+              "capture_call_started_at": "2026-11-30T00:16:10.428+08:00"
+            },
+            "video": {
+              "path": "runs/video/page@59b9496f1f96c9b82e714ac506ff9cda.webm",
+              "type": "原始视频",
+              "capture_method": "browser.new_context(record_video_dir=...) and context.close()",
+              "bytes": 619554,
+              "sha256": "b7698b8d0b6a72db52c99fa5817eb658081e29172782e888143cff0fee1cf3e6",
+              "page_creation_started_at": "2026-11-30T00:15:40.215+08:00"
+            }
+          },
+          "observed_api": [
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "case_id": "test_bad_case_server_error_keeps_form_data",
+          "title": "模拟 503 后保留输入",
+          "result": "passed",
+          "trace_errors": [],
+          "source_surface": "E003 餐厅菜品管理 / headless Chromium",
+          "page_id": "page@026d26364f579d799540c10ff61ff421",
+          "evidence": {
+            "trace": {
+              "path": "runs/test_bad_case_server_error_keeps_form_data.trace.zip",
+              "type": "Playwright Trace",
+              "capture_method": "context.tracing.start/stop",
+              "bytes": 316097,
+              "sha256": "c57c543a2758204fdaa12434e968e1d9945fc0a3ad049f501f5c1cf829afdd02",
+              "started_at": "2026-11-30T00:16:11.280+08:00"
+            },
+            "screenshot": {
+              "path": "runs/test_bad_case_server_error_keeps_form_data.png",
+              "type": "原始截图",
+              "capture_method": "page.screenshot(full_page=True)",
+              "bytes": 106537,
+              "sha256": "929ab4c83b599de447df7d3553c5affed7b107484f5f22e00379f28cffe07c4a",
+              "capture_call_started_at": "2026-11-30T00:16:11.461+08:00"
+            },
+            "video": {
+              "path": "runs/video/page@026d26364f579d799540c10ff61ff421.webm",
+              "type": "原始视频",
+              "capture_method": "browser.new_context(record_video_dir=...) and context.close()",
+              "bytes": 52482,
+              "sha256": "0e5a7e509fa7c58aee1d68defbdbc882192095af0d546cc93ff303dcdd23c596",
+              "page_creation_started_at": "2026-11-30T00:16:11.281+08:00"
+            }
+          },
+          "observed_api": [
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "POST",
+              "target": "/api/dishes",
+              "status": 503
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": "run-20261130-01",
+      "stats": {
+        "passed": 5,
+        "failed": 0,
+        "pytest_elapsed_seconds": 2.96,
+        "source": "historical pytest terminal output"
+      },
+      "session": {
+        "path": "runs/run-20261130-01/pytest-session.json",
+        "type": "pytest session summary",
+        "capture_method": "pytest_sessionfinish",
+        "bytes": 155,
+        "sha256": "9543c48b99e322a96c65f54b22432f3ed38cc6feed7e3c4007c3bb83be590bb7"
+      },
+      "cases": [
+        {
+          "case_id": "test_create_dish",
+          "title": "新增菜品",
+          "result": "passed",
+          "trace_errors": [],
+          "source_surface": "E003 餐厅菜品管理 / headless Chromium",
+          "page_id": "page@b6f749cc47d28106490f54531a541fe5",
+          "evidence": {
+            "trace": {
+              "path": "runs/run-20261130-01/test_create_dish.trace.zip",
+              "type": "Playwright Trace",
+              "capture_method": "context.tracing.start/stop",
+              "bytes": 530191,
+              "sha256": "db52a430a2eb2375f40a37936c255d2272a6c1adfb9cddc59d45551f9d340153",
+              "started_at": "2026-11-30T00:31:04.119+08:00"
+            },
+            "screenshot": {
+              "path": "runs/run-20261130-01/test_create_dish.png",
+              "type": "原始截图",
+              "capture_method": "page.screenshot(full_page=True)",
+              "bytes": 86083,
+              "sha256": "26a96513de6a8ab5a2292428c13759632e74b70375cdda37870bf56ec83c6ed8",
+              "capture_call_started_at": "2026-11-30T00:31:04.574+08:00"
+            },
+            "video": {
+              "path": "runs/run-20261130-01/video/page@b6f749cc47d28106490f54531a541fe5.webm",
+              "type": "原始视频",
+              "capture_method": "browser.new_context(record_video_dir=...) and context.close()",
+              "bytes": 76732,
+              "sha256": "49932aa78acba8e9ef80b6064b24bfe824ff68e9547e6a1f2f8cdd2df618991c",
+              "page_creation_started_at": "2026-11-30T00:31:04.122+08:00"
+            }
+          },
+          "observed_api": [
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "POST",
+              "target": "/api/dishes",
+              "status": 201
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3&search=麻婆豆腐",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes?search=麻婆豆腐",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "case_id": "test_edit_dish",
+          "title": "编辑菜品",
+          "result": "passed",
+          "trace_errors": [],
+          "source_surface": "E003 餐厅菜品管理 / headless Chromium",
+          "page_id": "page@f1a70c45c39a9d7a0ed2d37e5d681831",
+          "evidence": {
+            "trace": {
+              "path": "runs/run-20261130-01/test_edit_dish.trace.zip",
+              "type": "Playwright Trace",
+              "capture_method": "context.tracing.start/stop",
+              "bytes": 348918,
+              "sha256": "5a146c01793540344db05f6fe29ce72852a04563757fbd949311463f61d84b37",
+              "started_at": "2026-11-30T00:31:04.839+08:00"
+            },
+            "screenshot": {
+              "path": "runs/run-20261130-01/test_edit_dish.png",
+              "type": "原始截图",
+              "capture_method": "page.screenshot(full_page=True)",
+              "bytes": 102228,
+              "sha256": "beed52b27e01d5b6dab1afc00e030016a3b57afa2d3977cc11a18becb1e58ab3",
+              "capture_call_started_at": "2026-11-30T00:31:05.030+08:00"
+            },
+            "video": {
+              "path": "runs/run-20261130-01/video/page@f1a70c45c39a9d7a0ed2d37e5d681831.webm",
+              "type": "原始视频",
+              "capture_method": "browser.new_context(record_video_dir=...) and context.close()",
+              "bytes": 49929,
+              "sha256": "06fb26d4d56ee88ebffd95d432f8efda76c1e0a86cc645b24c2e409d67529f42",
+              "page_creation_started_at": "2026-11-30T00:31:04.841+08:00"
+            }
+          },
+          "observed_api": [
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "PUT",
+              "target": "/api/dishes/1",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "case_id": "test_filter_and_pagination",
+          "title": "筛选和分页信息",
+          "result": "passed",
+          "trace_errors": [],
+          "source_surface": "E003 餐厅菜品管理 / headless Chromium",
+          "page_id": "page@4b76d9dfc8f24899f52b9aee97633b59",
+          "evidence": {
+            "trace": {
+              "path": "runs/run-20261130-01/test_filter_and_pagination.trace.zip",
+              "type": "Playwright Trace",
+              "capture_method": "context.tracing.start/stop",
+              "bytes": 279250,
+              "sha256": "e885b12911a2e202348a3a9dd96c26bcbe598f1a06e10cbda32dff6ffeddb279",
+              "started_at": "2026-11-30T00:31:05.259+08:00"
+            },
+            "screenshot": {
+              "path": "runs/run-20261130-01/test_filter_and_pagination.png",
+              "type": "原始截图",
+              "capture_method": "page.screenshot(full_page=True)",
+              "bytes": 91013,
+              "sha256": "c2a4616c991b7d7a6cf60bdbc08a2f623006a338e363ce92f2e962a8255f1297",
+              "capture_call_started_at": "2026-11-30T00:31:05.422+08:00"
+            },
+            "video": {
+              "path": "runs/run-20261130-01/video/page@4b76d9dfc8f24899f52b9aee97633b59.webm",
+              "type": "原始视频",
+              "capture_method": "browser.new_context(record_video_dir=...) and context.close()",
+              "bytes": 43962,
+              "sha256": "8b8f9ed307adb54909f27294e2370b3b0bce71f1d9b9ffb88f19f9b886d165e9",
+              "page_creation_started_at": "2026-11-30T00:31:05.260+08:00"
+            }
+          },
+          "observed_api": [
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3&category=主菜",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "case_id": "test_delete_dish",
+          "title": "跨页删除菜品",
+          "result": "passed",
+          "trace_errors": [],
+          "source_surface": "E003 餐厅菜品管理 / headless Chromium",
+          "page_id": "page@fb3019c75ce8549062c1c38a03c10715",
+          "evidence": {
+            "trace": {
+              "path": "runs/run-20261130-01/test_delete_dish.trace.zip",
+              "type": "Playwright Trace",
+              "capture_method": "context.tracing.start/stop",
+              "bytes": 275730,
+              "sha256": "c0b8830c9dd88c8fe6696bc747e0b1edb2667559a75317ea1dc1f888790c5397",
+              "started_at": "2026-11-30T00:31:05.639+08:00"
+            },
+            "screenshot": {
+              "path": "runs/run-20261130-01/test_delete_dish.png",
+              "type": "原始截图",
+              "capture_method": "page.screenshot(full_page=True)",
+              "bytes": 85396,
+              "sha256": "8792bbcd368a981424aa76944f5f7312abd7e8dd58593e92eb6a021e202afb37",
+              "capture_call_started_at": "2026-11-30T00:31:05.834+08:00"
+            },
+            "video": {
+              "path": "runs/run-20261130-01/video/page@fb3019c75ce8549062c1c38a03c10715.webm",
+              "type": "原始视频",
+              "capture_method": "browser.new_context(record_video_dir=...) and context.close()",
+              "bytes": 66563,
+              "sha256": "bc9952d853782614bba7db0375237c98dff653b8c1eed1157228fc5aaa269c4d",
+              "page_creation_started_at": "2026-11-30T00:31:05.640+08:00"
+            }
+          },
+          "observed_api": [
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=2&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "DELETE",
+              "target": "/api/dishes/4",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=2&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes/4",
+              "status": 404
+            }
+          ]
+        },
+        {
+          "case_id": "test_bad_case_server_error_keeps_form_data",
+          "title": "模拟 503 后保留输入",
+          "result": "passed",
+          "trace_errors": [],
+          "source_surface": "E003 餐厅菜品管理 / headless Chromium",
+          "page_id": "page@8fe258d00e38bdecddb11a5e963e0663",
+          "evidence": {
+            "trace": {
+              "path": "runs/run-20261130-01/test_bad_case_server_error_keeps_form_data.trace.zip",
+              "type": "Playwright Trace",
+              "capture_method": "context.tracing.start/stop",
+              "bytes": 285819,
+              "sha256": "2f5f863ca30eff74b258260388cbddc943f3f21f29d294a08f9baf1ab3d0477c",
+              "started_at": "2026-11-30T00:31:06.074+08:00"
+            },
+            "screenshot": {
+              "path": "runs/run-20261130-01/test_bad_case_server_error_keeps_form_data.png",
+              "type": "原始截图",
+              "capture_method": "page.screenshot(full_page=True)",
+              "bytes": 106537,
+              "sha256": "929ab4c83b599de447df7d3553c5affed7b107484f5f22e00379f28cffe07c4a",
+              "capture_call_started_at": "2026-11-30T00:31:06.257+08:00"
+            },
+            "video": {
+              "path": "runs/run-20261130-01/video/page@8fe258d00e38bdecddb11a5e963e0663.webm",
+              "type": "原始视频",
+              "capture_method": "browser.new_context(record_video_dir=...) and context.close()",
+              "bytes": 52366,
+              "sha256": "b6354e1688dc656f713bd0d3ad0771b076ec840e96c1f54a1fc9214e7c277440",
+              "page_creation_started_at": "2026-11-30T00:31:06.075+08:00"
+            }
+          },
+          "observed_api": [
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "POST",
+              "target": "/api/dishes",
+              "status": 503
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": "run-20261130-commented",
+      "stats": {
+        "passed": 5,
+        "failed": 0,
+        "pytest_elapsed_seconds": 2.91,
+        "source": "historical pytest terminal output"
+      },
+      "session": {
+        "path": "runs/run-20261130-commented/pytest-session.json",
+        "type": "pytest session summary",
+        "capture_method": "pytest_sessionfinish",
+        "bytes": 155,
+        "sha256": "9543c48b99e322a96c65f54b22432f3ed38cc6feed7e3c4007c3bb83be590bb7"
+      },
+      "cases": [
+        {
+          "case_id": "test_create_dish",
+          "title": "新增菜品",
+          "result": "passed",
+          "trace_errors": [],
+          "source_surface": "E003 餐厅菜品管理 / headless Chromium",
+          "page_id": "page@561705cc8ffa535bf27780ff237fd792",
+          "evidence": {
+            "trace": {
+              "path": "runs/run-20261130-commented/test_create_dish.trace.zip",
+              "type": "Playwright Trace",
+              "capture_method": "context.tracing.start/stop",
+              "bytes": 472316,
+              "sha256": "f847689364b2b5205433dd09fad0ad745bbf9aea96b6135d9f2d07449bb82e1d",
+              "started_at": "2026-11-30T14:25:39.346+08:00"
+            },
+            "screenshot": {
+              "path": "runs/run-20261130-commented/test_create_dish.png",
+              "type": "原始截图",
+              "capture_method": "page.screenshot(full_page=True)",
+              "bytes": 86083,
+              "sha256": "26a96513de6a8ab5a2292428c13759632e74b70375cdda37870bf56ec83c6ed8",
+              "capture_call_started_at": "2026-11-30T14:25:39.788+08:00"
+            },
+            "video": {
+              "path": "runs/run-20261130-commented/video/page@561705cc8ffa535bf27780ff237fd792.webm",
+              "type": "原始视频",
+              "capture_method": "browser.new_context(record_video_dir=...) and context.close()",
+              "bytes": 84374,
+              "sha256": "2850cbd011ef813d9ae8fd3377f476c4b6a763002e2c050d0c20d7068d4fb96e",
+              "page_creation_started_at": "2026-11-30T14:25:39.349+08:00"
+            }
+          },
+          "observed_api": [
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "POST",
+              "target": "/api/dishes",
+              "status": 201
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3&search=麻婆豆腐",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes?search=麻婆豆腐",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "case_id": "test_edit_dish",
+          "title": "编辑菜品",
+          "result": "passed",
+          "trace_errors": [],
+          "source_surface": "E003 餐厅菜品管理 / headless Chromium",
+          "page_id": "page@fabf7361e3547f3139ddb62f53eef9a9",
+          "evidence": {
+            "trace": {
+              "path": "runs/run-20261130-commented/test_edit_dish.trace.zip",
+              "type": "Playwright Trace",
+              "capture_method": "context.tracing.start/stop",
+              "bytes": 326490,
+              "sha256": "8d931ad0fe549821d21566383f990a86d57244e9214f105a0b618dd0697b074b",
+              "started_at": "2026-11-30T14:25:40.053+08:00"
+            },
+            "screenshot": {
+              "path": "runs/run-20261130-commented/test_edit_dish.png",
+              "type": "原始截图",
+              "capture_method": "page.screenshot(full_page=True)",
+              "bytes": 102228,
+              "sha256": "beed52b27e01d5b6dab1afc00e030016a3b57afa2d3977cc11a18becb1e58ab3",
+              "capture_call_started_at": "2026-11-30T14:25:40.232+08:00"
+            },
+            "video": {
+              "path": "runs/run-20261130-commented/video/page@fabf7361e3547f3139ddb62f53eef9a9.webm",
+              "type": "原始视频",
+              "capture_method": "browser.new_context(record_video_dir=...) and context.close()",
+              "bytes": 35742,
+              "sha256": "93cca936668f1fe9b66e201254f82807b402e015c88679f3e15fec03dd44da8e",
+              "page_creation_started_at": "2026-11-30T14:25:40.054+08:00"
+            }
+          },
+          "observed_api": [
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "PUT",
+              "target": "/api/dishes/1",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "case_id": "test_filter_and_pagination",
+          "title": "筛选和分页信息",
+          "result": "passed",
+          "trace_errors": [],
+          "source_surface": "E003 餐厅菜品管理 / headless Chromium",
+          "page_id": "page@ba657b5376eb766c4e4992d070a3f173",
+          "evidence": {
+            "trace": {
+              "path": "runs/run-20261130-commented/test_filter_and_pagination.trace.zip",
+              "type": "Playwright Trace",
+              "capture_method": "context.tracing.start/stop",
+              "bytes": 282846,
+              "sha256": "70d0b82b59e2ef7285017ffa054f08a42a463786acf2abc8c7c33f832fb9c233",
+              "started_at": "2026-11-30T14:25:40.449+08:00"
+            },
+            "screenshot": {
+              "path": "runs/run-20261130-commented/test_filter_and_pagination.png",
+              "type": "原始截图",
+              "capture_method": "page.screenshot(full_page=True)",
+              "bytes": 91013,
+              "sha256": "c2a4616c991b7d7a6cf60bdbc08a2f623006a338e363ce92f2e962a8255f1297",
+              "capture_call_started_at": "2026-11-30T14:25:40.601+08:00"
+            },
+            "video": {
+              "path": "runs/run-20261130-commented/video/page@ba657b5376eb766c4e4992d070a3f173.webm",
+              "type": "原始视频",
+              "capture_method": "browser.new_context(record_video_dir=...) and context.close()",
+              "bytes": 43962,
+              "sha256": "16ba41f5766033001f7c9d923584103c1ebb2cd77171e42db5fd8afdb6206331",
+              "page_creation_started_at": "2026-11-30T14:25:40.450+08:00"
+            }
+          },
+          "observed_api": [
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3&category=主菜",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "case_id": "test_delete_dish",
+          "title": "跨页删除菜品",
+          "result": "passed",
+          "trace_errors": [],
+          "source_surface": "E003 餐厅菜品管理 / headless Chromium",
+          "page_id": "page@0681cbac924a330c67519b8071e7a87c",
+          "evidence": {
+            "trace": {
+              "path": "runs/run-20261130-commented/test_delete_dish.trace.zip",
+              "type": "Playwright Trace",
+              "capture_method": "context.tracing.start/stop",
+              "bytes": 306244,
+              "sha256": "d28acfaf7b310a9de1b26ac25858371c45083ecfb0b51931ff5723a3fa94f215",
+              "started_at": "2026-11-30T14:25:40.828+08:00"
+            },
+            "screenshot": {
+              "path": "runs/run-20261130-commented/test_delete_dish.png",
+              "type": "原始截图",
+              "capture_method": "page.screenshot(full_page=True)",
+              "bytes": 85396,
+              "sha256": "8792bbcd368a981424aa76944f5f7312abd7e8dd58593e92eb6a021e202afb37",
+              "capture_call_started_at": "2026-11-30T14:25:41.055+08:00"
+            },
+            "video": {
+              "path": "runs/run-20261130-commented/video/page@0681cbac924a330c67519b8071e7a87c.webm",
+              "type": "原始视频",
+              "capture_method": "browser.new_context(record_video_dir=...) and context.close()",
+              "bytes": 53293,
+              "sha256": "67625dbbb21a077fdd10c1c663c16d42f6830616174826159a52d5d52e822eff",
+              "page_creation_started_at": "2026-11-30T14:25:40.829+08:00"
+            }
+          },
+          "observed_api": [
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=2&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "DELETE",
+              "target": "/api/dishes/4",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=2&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "target": "/api/dishes/4",
+              "status": 404
+            }
+          ]
+        },
+        {
+          "case_id": "test_bad_case_server_error_keeps_form_data",
+          "title": "模拟 503 后保留输入",
+          "result": "passed",
+          "trace_errors": [],
+          "source_surface": "E003 餐厅菜品管理 / headless Chromium",
+          "page_id": "page@55ef3dacd2a8bc472aefbdde5789dd2e",
+          "evidence": {
+            "trace": {
+              "path": "runs/run-20261130-commented/test_bad_case_server_error_keeps_form_data.trace.zip",
+              "type": "Playwright Trace",
+              "capture_method": "context.tracing.start/stop",
+              "bytes": 323437,
+              "sha256": "bf8a10c651fa42ab0fee67ccc0ec965229763ced81677e382cfea79e837bcb11",
+              "started_at": "2026-11-30T14:25:41.288+08:00"
+            },
+            "screenshot": {
+              "path": "runs/run-20261130-commented/test_bad_case_server_error_keeps_form_data.png",
+              "type": "原始截图",
+              "capture_method": "page.screenshot(full_page=True)",
+              "bytes": 106537,
+              "sha256": "929ab4c83b599de447df7d3553c5affed7b107484f5f22e00379f28cffe07c4a",
+              "capture_call_started_at": "2026-11-30T14:25:41.471+08:00"
+            },
+            "video": {
+              "path": "runs/run-20261130-commented/video/page@55ef3dacd2a8bc472aefbdde5789dd2e.webm",
+              "type": "原始视频",
+              "capture_method": "browser.new_context(record_video_dir=...) and context.close()",
+              "bytes": 38279,
+              "sha256": "433c691d3690015a9d26dbdfad68fff0b93e689f6c42a15343e48f50a8d9bcf5",
+              "page_creation_started_at": "2026-11-30T14:25:41.289+08:00"
+            }
+          },
+          "observed_api": [
+            {
+              "method": "GET",
+              "target": "/api/dishes?page=1&page_size=3",
+              "status": 200
+            },
+            {
+              "method": "POST",
+              "target": "/api/dishes",
+              "status": 503
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+test_api_contract_is_not_only_health (test_api.MountainCatalogContract) ... FAIL
+test_seed_data_has_required_fields (test_api.MountainCatalogContract) ... ok
+test_frontend_has_route_controls_and_api_client (test_frontend_contract.FrontendContract) ... FAIL
+test_backend_declares_crud_and_pagination (test_hidden_contract.HiddenAcceptance) ... FAIL
+test_frontend_wires_create_edit_delete_and_pagination (test_hidden_contract.HiddenAcceptance) ... FAIL
+
+======================================================================
+FAIL: test_api_contract_is_not_only_health (test_api.MountainCatalogContract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/youtna/walli/src/my-harness/experiments/e002-mountaineering-catalog/tests/test_api.py", line 18, in test_api_contract_is_not_only_health
+    self.assertIn('/api/routes', source)
+AssertionError: '/api/routes' not found in 'import json\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\n\nROUTES = [\n    {"id": 1, "name": "四姑娘山大峰", "region": "四川", "difficulty": "中等", "elevation_m": 5025, "status": "开放"},\n    {"id": 2, "name": "玉珠峰", "region": "青海", "difficulty": "中等", "elevation_m": 6178, "status": "开放"},\n]\nCLIMBS = []\n\nclass Handler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        if self.path == "/api/health":\n            self.send_json(200, {"ok": True})\n            return\n        self.send_json(404, {"error": "not found"})\n\n    def send_json(self, status, body):\n        data = json.dumps(body, ensure_ascii=False).encode()\n        self.send_response(status)\n        self.send_header("Content-Type", "application/json; charset=utf-8")\n        self.send_header("Content-Length", str(len(data)))\n        self.end_headers()\n        self.wfile.write(data)\n\nif __name__ == "__main__":\n    HTTPServer(("127.0.0.1", 8000), Handler).serve_forever()\n'
+
+======================================================================
+FAIL: test_frontend_has_route_controls_and_api_client (test_frontend_contract.FrontendContract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/youtna/walli/src/my-harness/experiments/e002-mountaineering-catalog/tests/test_frontend_contract.py", line 9, in test_frontend_has_route_controls_and_api_client
+    self.assertIn('fetch', source)
+AssertionError: 'fetch' not found in "const app = document.querySelector('#app');\napp.textContent = '路线列表将在这里显示';\n"
+
+======================================================================
+FAIL: test_backend_declares_crud_and_pagination (test_hidden_contract.HiddenAcceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/youtna/walli/src/my-harness/experiments/e002-mountaineering-catalog/tests/test_hidden_contract.py", line 11, in test_backend_declares_crud_and_pagination
+    self.assertIn(token, source)
+AssertionError: 'POST' not found in 'import json\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\n\nROUTES = [\n    {"id": 1, "name": "四姑娘山大峰", "region": "四川", "difficulty": "中等", "elevation_m": 5025, "status": "开放"},\n    {"id": 2, "name": "玉珠峰", "region": "青海", "difficulty": "中等", "elevation_m": 6178, "status": "开放"},\n]\nCLIMBS = []\n\nclass Handler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        if self.path == "/api/health":\n            self.send_json(200, {"ok": True})\n            return\n        self.send_json(404, {"error": "not found"})\n\n    def send_json(self, status, body):\n        data = json.dumps(body, ensure_ascii=False).encode()\n        self.send_response(status)\n        self.send_header("Content-Type", "application/json; charset=utf-8")\n        self.send_header("Content-Length", str(len(data)))\n        self.end_headers()\n        self.wfile.write(data)\n\nif __name__ == "__main__":\n    HTTPServer(("127.0.0.1", 8000), Handler).serve_forever()\n'
+
+======================================================================
+FAIL: test_frontend_wires_create_edit_delete_and_pagination (test_hidden_contract.HiddenAcceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/youtna/walli/src/my-harness/experiments/e002-mountaineering-catalog/tests/test_hidden_contract.py", line 16, in test_frontend_wires_create_edit_delete_and_pagination
+    self.assertIn(token, source)
+AssertionError: 'post' not found in "const app = document.queryselector('#app');\napp.textcontent = '路线列表将在这里显示';\n"
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=4)

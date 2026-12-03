@@ -1,0 +1,92 @@
+[
+  {
+    "file": "01-sign-in.png",
+    "run_id": "multica-e001-20261201",
+    "captured_at": "2026-12-01T00:26:36+08:00",
+    "source": "http://localhost:3000/login",
+    "method": "Playwright Chromium 148.0.7778.96",
+    "asserted_text": "Sign in to Multica",
+    "type": "原始截图",
+    "sha256": "670bcf4e8c906a07645047d6b2616b8c7f16fec9a065e8b07c675f3aa4f50fc2"
+  },
+  {
+    "file": "02-issue-input.png",
+    "run_id": "multica-e001-20261201",
+    "captured_at": "2026-12-01T00:28:23+08:00",
+    "source": "http://localhost:3000/harness-lab/issues/HARN-1",
+    "method": "Playwright Chromium 148.0.7778.96",
+    "asserted_text": "normalize whitespace in slugify",
+    "type": "原始截图",
+    "sha256": "253e3fc709786099626cae8b2517dcedd2082f97169459ca3a3a80ffcc11fc5d"
+  },
+  {
+    "file": "03-issue-mobile.png",
+    "run_id": "multica-e001-20261201",
+    "captured_at": "2026-12-01T00:28:24+08:00",
+    "source": "http://localhost:3000/harness-lab/issues/HARN-1",
+    "method": "Playwright Chromium 148.0.7778.96",
+    "asserted_text": "normalize whitespace in slugify",
+    "type": "原始截图",
+    "sha256": "179501a03e391dcfb9060343549a9ef399e2f873893c9b374f5e424c82e32e64"
+  },
+  {
+    "file": "04-local-run-progress.png",
+    "run_id": "multica-e001-20261201",
+    "captured_at": "2026-12-01T00:31:00+08:00",
+    "source": "http://localhost:3000/harness-lab/issues/HARN-1",
+    "method": "Playwright Chromium 148.0.7778.96",
+    "asserted_text": "本机已登录的 ChatGPT Codex",
+    "type": "原始截图",
+    "sha256": "a8c003dc7114c35d9c529ecdca00d7138fbfc33c1dd44854f914023d71312188"
+  },
+  {
+    "file": "05-issue-done.png",
+    "run_id": "multica-e001-20261201",
+    "captured_at": "2026-12-01T00:33:01+08:00",
+    "source": "http://localhost:3000/harness-lab/issues/HARN-1",
+    "method": "Playwright Chromium 148.0.7778.96",
+    "asserted_text": "独立验收通过",
+    "type": "原始截图",
+    "sha256": "e3126ebb29162ae012f318f098e423c6a61562f9c493d9a7fb52a8112fd251b7"
+  },
+  {
+    "file": "06-mobile-result.png",
+    "run_id": "multica-e001-20261201",
+    "captured_at": "2026-12-01T00:33:02+08:00",
+    "source": "http://localhost:3000/harness-lab/issues/HARN-1",
+    "method": "Playwright Chromium 148.0.7778.96",
+    "asserted_text": "独立验收通过",
+    "type": "原始截图",
+    "sha256": "3fc65ed02c52c2d84a6f2d724815a9dd170c331067e71535f7ffb49fdb743f5d"
+  },
+  {
+    "file": "baseline.txt",
+    "type": "可执行终端/API证据",
+    "sha256": "a92ef5afc556a9d608fa6ad9563150d0a653217f0bd9cc9e7284ea1244746593"
+  },
+  {
+    "file": "host-agent.patch",
+    "type": "可执行终端/API证据",
+    "sha256": "5fc53d40937ec9824a62d10c5bd499d7fcb72b3a1faaaf68cdb13129bbae4b75"
+  },
+  {
+    "file": "host-independent.txt",
+    "type": "可执行终端/API证据",
+    "sha256": "95ca94d894c7e99cd44f1a29402baa8b7cec564aa20261a13166eaeba3531307"
+  },
+  {
+    "file": "host-public-tests.txt",
+    "type": "可执行终端/API证据",
+    "sha256": "fcd476841e8af121ff907e81a92a59579b64c007b70cb79f9d096806f703fc7e"
+  },
+  {
+    "file": "independent-check.py",
+    "type": "可执行终端/API证据",
+    "sha256": "3d2c14af0a622c0c5b0ae07a98556a699be10549ef32e209cbe9e41bbe5fb0b7"
+  },
+  {
+    "file": "service.txt",
+    "type": "可执行终端/API证据",
+    "sha256": "dd7f10ac1f8b14b7056fde927ace21f1ddc05448a87ed102eda647a44bdc0561"
+  }
+]

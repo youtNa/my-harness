@@ -1,6 +1,6 @@
 # 开源工具实际试用总览
 
-更新时间：2026-11-19
+更新时间：2026-12-01
 
 ## 试用边界
 
@@ -8,12 +8,16 @@
 
 ## 当前状态
 
+[技术雷达](../radar/index.html)区分组件与组合，并记录当前使用建议。此处保留本地试用记录。
+
 | 工具 | 角色 | 本轮状态 | 报告 |
 |---|---|---|---|
-| OpenHands | 实现 Agent 和本地沙箱 | 进行中 | [OpenHands 试用](./trials-openhands.html) |
-| Qodo PR-Agent | PR Review 和质量门禁 | 进行中 | [PR-Agent 试用](./trials-pr-agent.html) |
-| SWE-agent | 软件工程 Agent 基线 | 进行中 | [SWE-agent 和 ProPR 试用](./trials-swe-agent-propr.html) |
-| ProPR | Issue 到 PR 编排 | 待确认 | [SWE-agent 和 ProPR 试用](./trials-swe-agent-propr.html) |
+| OpenHands | 实现 Agent 和本地沙箱 | 单任务与全栈 POC 通过，需独立质量验证 | [OpenHands 视觉优先研究](./components/openhands/report.html) |
+| Multica | 任务派发、进度与交付入口 | Docker Web 和项目资源已接入。HARN-1 通过本机 ChatGPT Codex 与 CLI 回填完成。原生派发待 runner 授权 | [Multica 自托管与 E001 试用](./components/multica/report.html) |
+| Playwright | 浏览器 E2E、断言与证据采集 | E003 在 Chromium 上两轮各通过 5 条。生产会话转换待验证 | [Playwright 调研与 E003 实测](./components/playwright/report.html) |
+| Qodo PR-Agent | PR Review 和质量门禁 | 进行中 | [PR-Agent 试用](./components/qodo-pr-agent/report.html) |
+| SWE-agent | 软件工程 Agent 基线 | 进行中 | [SWE-agent 和 ProPR 试用](./comparisons/swe-agent-propr.html) |
+| ProPR | Issue 到 PR 编排 | 待确认 | [SWE-agent 和 ProPR 试用](./comparisons/swe-agent-propr.html) |
 | AgentCore | 企业运行时 | 暂不纳入个人试用 | [主报告](./ai-delivery-quality-harness.md) |
 
 ## 统一任务集

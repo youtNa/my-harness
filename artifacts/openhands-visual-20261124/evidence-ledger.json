@@ -1,0 +1,115 @@
+{
+  "manifest_version": 1,
+  "created_at": "2026-11-24",
+  "video": {
+    "status": "未采集",
+    "reason": "当前执行环境无可用显示会话，screencapture 无法创建 display image。没有把静态截图序列转成视频。",
+    "path": null
+  },
+  "entries": [
+    {
+      "evidence_id": "openhands-process-events",
+      "path": "../openhands-deepseek-20261120/openhands-fixed-events.json",
+      "sha256": "d4e2cbab141293878f5ffa6c215694737e60505ae05047605b524a5b8075fd3a",
+      "description": "OpenHands Agent 事件原始记录",
+      "evidence_type": "可执行终端/API证据",
+      "run_id": "openhands-deepseek-20261120",
+      "source_surface": "OpenHands 事件/容器/独立检查输出",
+      "capture_method": "试验运行产生的原始文件"
+    },
+    {
+      "evidence_id": "openhands-container-log",
+      "path": "../openhands-deepseek-20261120/openhands-container.log",
+      "sha256": "7b7f9edc7493db27494cad153da1c02f604100de5b551a962680264eda0352e7",
+      "description": "OpenHands 容器日志",
+      "evidence_type": "可执行终端/API证据",
+      "run_id": "openhands-deepseek-20261120",
+      "source_surface": "OpenHands 事件/容器/独立检查输出",
+      "capture_method": "试验运行产生的原始文件"
+    },
+    {
+      "evidence_id": "final-diff",
+      "path": "../openhands-deepseek-20261120/final-diff.patch",
+      "sha256": "8d5f96419ed253172e1b8b58705ca2e0fb610fc7b308592457c2dfc5402c080d",
+      "description": "Agent 任务最终 diff",
+      "evidence_type": "可执行终端/API证据",
+      "run_id": "openhands-deepseek-20261120",
+      "source_surface": "OpenHands 事件/容器/独立检查输出",
+      "capture_method": "试验运行产生的原始文件"
+    },
+    {
+      "evidence_id": "independent-tests",
+      "path": "../openhands-deepseek-20261120/final-tests.txt",
+      "sha256": "f9991bfc1c7ebd12bb16ce56e1cf3117618ca286795cd280e4f6ac597c67ff48",
+      "description": "独立测试输出",
+      "evidence_type": "可执行终端/API证据",
+      "run_id": "openhands-deepseek-20261120",
+      "source_surface": "OpenHands 事件/容器/独立检查输出",
+      "capture_method": "试验运行产生的原始文件"
+    },
+    {
+      "evidence_id": "api-smoke",
+      "path": "../openhands-e002-mountaineering-20261123/api/integration-smoke.txt",
+      "sha256": "6ebdbb6e1a00af2da74fe9ce4275f3c336f45f6b9578375e9cbadd02caba8337",
+      "description": "独立 API smoke 输出",
+      "evidence_type": "可执行终端/API证据",
+      "run_id": "openhands-e002-mountaineering-20261123",
+      "source_surface": "OpenHands 事件/容器/独立检查输出",
+      "capture_method": "试验运行产生的原始文件"
+    },
+    {
+      "evidence_id": "task-ui-initial",
+      "path": "screenshots/e002-frontend-initial.png",
+      "sha256": "fb206a1defab95719209dca75497e952d6c8ff3aa7dbebb3f0745fd11a2bd164",
+      "description": "被测任务应用真实浏览器截图，非 OpenHands UI",
+      "evidence_type": "原始截图",
+      "run_id": "openhands-e002-mountaineering-20261123",
+      "source_surface": "被测任务浏览器",
+      "capture_method": "真实浏览器截图（前端任务应用）",
+      "original_source": "../openhands-e002-mountaineering-20261123/frontend/e002-frontend-initial.png"
+    },
+    {
+      "evidence_id": "task-ui-create",
+      "path": "screenshots/e002-frontend-create.png",
+      "sha256": "9070acc45da9d0b6dd36057f0f6ae88010b0dc875fe15023dc8acaff65716101",
+      "description": "被测任务应用新增路线真实浏览器截图，非 OpenHands UI",
+      "evidence_type": "原始截图",
+      "run_id": "openhands-e002-mountaineering-20261123",
+      "source_surface": "被测任务浏览器",
+      "capture_method": "真实浏览器截图（前端任务应用）",
+      "original_source": "../openhands-e002-mountaineering-20261123/frontend/e002-frontend-create.png"
+    },
+    {
+      "evidence_id": "task-ui-edit",
+      "path": "screenshots/e002-frontend-edit.png",
+      "sha256": "b7ded84d4413807a69619b9e3f6e8edd52615bbd8a16aa1603117d699a987a65",
+      "description": "被测任务应用编辑路线真实浏览器截图，非 OpenHands UI",
+      "evidence_type": "原始截图",
+      "run_id": "openhands-e002-mountaineering-20261123",
+      "source_surface": "被测任务浏览器",
+      "capture_method": "真实浏览器截图（前端任务应用）",
+      "original_source": "../openhands-e002-mountaineering-20261123/frontend/e002-frontend-edit.png"
+    },
+    {
+      "evidence_id": "task-ui-climb",
+      "path": "screenshots/e002-frontend-climb.png",
+      "sha256": "fc7b6aeaa6a1fe6f59942e0cdc49df09432bd0317de75da41ebdff1b1cf48f32",
+      "description": "被测任务应用新增攀登记录真实浏览器截图，非 OpenHands UI",
+      "evidence_type": "原始截图",
+      "run_id": "openhands-e002-mountaineering-20261123",
+      "source_surface": "被测任务浏览器",
+      "capture_method": "真实浏览器截图（前端任务应用）",
+      "original_source": "../openhands-e002-mountaineering-20261123/frontend/e002-frontend-climb.png"
+    }
+  ],
+  "missing_process_screenshots": [
+    "OpenHands Web UI 的任务输入",
+    "OpenHands Web UI 的 Agent 进度/工具调用",
+    "OpenHands Web UI 的最终状态"
+  ],
+  "notes": [
+    "四张 PNG 是真实浏览器对被测登山路线应用的截图，不是 OpenHands UI 截图。",
+    "事件、容器日志、diff、独立测试和 API smoke 保留原始来源。",
+    "未采集的视频和 OpenHands UI 截图在报告中按未验证处理。"
+  ]
+}

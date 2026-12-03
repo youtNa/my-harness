@@ -1,0 +1,28 @@
+案例：登山路线与攀登记录全栈 POC
+
+独立后端联调：
+GET /api/health
+{"ok": true}
+
+GET /api/routes?page=1&page_size=1
+返回 items、total=2、page=1、page_size=1、total_pages=2
+
+POST /api/routes
+{"id":3,"name":"贡嘎山","region":"四川","difficulty":"困难","elevation_m":7556,"status":"开放"}
+
+POST /api/climbs
+{"id":1,"route_id":3,"climber":"测试者","climbed_on":"2026-11-23","result":"成功","notes":"POC"}
+
+PUT /api/routes/3
+状态更新为“季节性开放”
+
+GET /api/climbs?page=1&page_size=10&route_id=3
+返回 1 条攀登记录
+
+DELETE /api/climbs/1
+{"ok": true, "id": 1}
+
+DELETE /api/routes/3
+{"ok": true, "id": 3}
+
+独立 unittest：5 passed in 0.001s

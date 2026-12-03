@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multica 自托管与 my-harness E001 试用</title>
+<style>
+:root{color-scheme:light;--ink:#17262b;--muted:#4a6068;--line:#d0dfdf;--paper:#fff;--accent:#00665f}
+*{box-sizing:border-box}
+body{margin:0;background:#eef4f3;color:var(--ink);font:16px/1.7 system-ui,sans-serif}
+header,main{max-width:1040px;margin:auto;padding:0 24px}
+header{padding-top:44px;margin-bottom:24px}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.16;margin:.25rem 0}
+h2{font-size:1.45rem;margin:0 0 12px}h3{font-size:1.1rem;margin:16px 0 8px}
+p{margin:.6rem 0}header p,figcaption{color:var(--muted)}
+section{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:0 0 18px;padding:20px 24px}
+a{color:var(--accent)}code{overflow-wrap:anywhere}pre{background:#f1f6f5;padding:12px;overflow:auto;border-radius:8px}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{font-weight:650}
+.flow{border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--accent);font-weight:650}
+figure{margin:16px 0}img{display:block;max-width:100%;border:1px solid var(--line);border-radius:8px}
+@media(max-width:620px){header,main{padding-left:12px;padding-right:12px}section{padding:14px}th,td{padding:6px;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header>
+<p>2026-12-01 · Multica v0.13.0 · my-harness E001</p>
+<h1>Multica 自托管与任务验收</h1>
+<p>在本机部署任务看板，把 E001 的代码变更交给隔离的执行器，并用独立测试决定是否验收。</p>
+</header>
+<main>
+<section id="result">
+<h2>本轮结果</h2>
+<p><strong>已验证</strong> Docker Web 返回 HTTP 200，API <code>/readyz</code> 确认数据库与迁移正常。Harness Lab 工作区已创建 <code>my-harness</code> 项目并把 E001 快照绑定给在线 daemon。</p>
+<p><strong>已验收</strong> <a href="http://localhost:3000/harness-lab/issues/HARN-1">HARN-1</a> 已标为 Done。本机已登录的 ChatGPT Codex 完成一处变更，独立检查通过 2 个公开测试和 5 个边界用例。</p>
+<p><strong>阻塞</strong> Docker runner 的 ChatGPT 设备授权在 15 分钟后过期。此次使用 Multica CLI 取单和回填，run API 返回空列表。后续完成隔离 runner 的登录才可验证原生自动派发。</p>
+<p><strong>判断</strong> Multica 可作为多人浏览的任务与交付入口。采用判断保持评估，等待原生派发、结果自动回传和重复运行。</p>
+<figure><img src="../../../../artifacts/multica-e001-20261201/05-issue-done.png" alt="Multica HARN-1 时间线包含验收评论，右侧状态为 Done"><figcaption>原始截图。网页同时显示 Done、独立验收结果和补丁。</figcaption></figure>
+</section>
+<section>
+<h2>网页、桌面与执行机</h2>
+<div class="flow">浏览器或桌面端 → Docker Web / API / PostgreSQL → daemon → 编码工具 → Issue 时间线 → 独立验收</div>
+<table>
+<thead><tr><th scope="col">入口</th><th scope="col">使用方式与区别</th></tr></thead>
+<tbody>
+<tr><td>自托管网页</td><td>浏览器访问自己的服务。任务、成员、项目、评论和运行历史保存在同一个后端。执行机通过独立 CLI/daemon 接入。可以从网页看进度和结果。</td></tr>
+<tr><td>桌面端</td><td>macOS、Windows、Linux 客户端。登录后自动启动自己的 daemon，检测本机编码工具，支持按工作区保留标签页和本地语音输入。默认连接 Cloud，可通过 desktop.json 指向自托管 API。</td></tr>
+<tr><td>项目目录</td><td>本地目录的图形选择入口是桌面端。网页用户可用 CLI 把目录绑定到指定 daemon。Git 目录可选 worktree 模式，每次任务创建独立工作树。</td></tr>
+</tbody>
+</table>
+<p><a href="https://github.com/multica-ai/multica/blob/v0.13.0/apps/docs/content/docs/desktop-app.mdx">桌面客户端</a> · <a href="https://github.com/multica-ai/multica/blob/v0.13.0/apps/docs/content/docs/project-resources.mdx">项目资源</a> · <a href="https://github.com/multica-ai/multica/blob/v0.13.0/SELF_HOSTING.md">自托管</a> · <a href="https://github.com/multica-ai/multica/blob/v0.13.0/LICENSE">许可证</a></p>
+</section>
+<section>
+<h2>E001 试验和独立验收</h2>
+<p>从 my-harness 提交 <code>ed4f775</code> 导出 E001 任务目录，建立无远程地址的独立 Git 仓库。任务是修复 <code>slugify.py</code> 的空白处理，同时保留首尾去空白和小写语义。隔离副本在工具运行前复现公开测试 1 失败、1 通过，独立边界检查也在基线上失败。</p>
+<ol>
+<li>00:24 创建 HARN-1。通过 CLI 添加 <code>local_directory</code> 资源，API 返回 <code>execution_mode: worktree</code> 和容器内 <code>/workspace/my-harness</code>。本机执行路径另外从同一 Git 种子复制。</li>
+<li>00:29 用现有 ChatGPT 登录运行 Codex CLI <code>0.171.0-alpha.13.2</code> 和 <code>gpt-6.2-sol</code>。任务正文取自 Multica。WebSocket 请求连续超时后，Codex 自动回退 HTTPS 并开始工作。</li>
+<li>00:32 Codex 仅修改 <code>slugify.py</code>。受限工具对子进程读取系统 Python 的路径返回拒绝，Agent 如实报告没有运行验证。独立验收在自己进程运行公开测试和边界检查，检查 diff 只包含一行替换。</li>
+<li>00:33 通过 CLI 回填补丁与结论，API 和网页均显示 Done。执行阶段约 3 分钟，Codex 报告 13,160 tokens。使用现有 ChatGPT 登录，未取得独立货币成本。</li>
+</ol>
+<p>主要可复核证据包括 <a href="../../../../artifacts/multica-e001-20261201/02-issue-input.png">任务输入</a>、<a href="../../../../artifacts/multica-e001-20261201/04-local-run-progress.png">执行进度</a>、<a href="../../../../artifacts/multica-e001-20261201/host-agent.patch">真实 diff</a>、<a href="../../../../artifacts/multica-e001-20261201/host-public-tests.txt">公开测试结果</a> 和 <a href="../../../../artifacts/multica-e001-20261201/host-independent.txt">边界测试结果</a>。主流程通过 CLI 执行，浏览器在各节点用独立上下文截图，本轮无连续操作录像。</p>
+<p><a href="../../../../artifacts/multica-e001-20261201/baseline.txt">公开测试基线</a> · <a href="../../../../artifacts/multica-e001-20261201/independent-check.py">独立检查脚本</a></p>
+</section>
+<section>
+<h2>手机查看与飞书通知</h2>
+<table>
+<thead><tr><th scope="col">入口</th><th scope="col">已确认的能力</th><th scope="col">本轮验证范围</th></tr></thead>
+<tbody>
+<tr><td>手机浏览器</td><td>手机可访问可达的自托管 Web 地址。当前 Docker 服务绑定回环地址，手机需要能访问的 HTTPS 地址和 WebSocket 反代。</td><td>用 Chromium 的 iPhone 13 视口复核了任务与验收评论。远程接入和手机真机待验证。</td></tr>
+<tr><td>iPhone / iPad</td><td>官方 iOS 客户端可看工作区、任务、评论和运行历史。当前未上架 App Store，需 Mac/Xcode 从源码构建并签名，可在构建时指定自托管 API。官方文档未提供 Android 客户端。</td><td>源码与官方文档确认。原生完成推送未实测。</td></tr>
+<tr><td>飞书</td><td>支持私聊 Bot、群内 @Bot、用 /issue 创建任务，并在原飞书会话接收回复。自托管需配置 MULTICA_LARK_SECRET_KEY，使用长连接订阅事件。官方新连接入口限中国大陆飞书，已有国际版 Lark 连接可继续使用。</td><td>E001 完成后进行了独立绑定试验，实收首条飞书私聊。首次回复因 OpenCode 重复压缩上下文而被取消，调整配置后网页新会话已复测。手机端回复和网页 Issue 自动推送待验证。</td></tr>
+</tbody>
+</table>
+<p><a href="../../../../artifacts/multica-e001-20261201/06-mobile-result.png">手机视口验收原始截图</a> · <a href="https://github.com/multica-ai/multica/blob/v0.13.0/apps/docs/content/docs/mobile-app.mdx">iOS 客户端</a> · <a href="https://github.com/multica-ai/multica/blob/v0.13.0/apps/docs/content/docs/lark-bot-integration.zh.mdx">飞书集成</a> · <a href="https://github.com/multica-ai/multica/blob/v0.13.0/apps/docs/content/docs/self-host-quickstart.mdx">远程 Web 接入</a></p>
+</section>
+<section>
+<h2>复现、证据和回退</h2>
+<p>环境为 Apple Silicon macOS、Docker Engine 29.2.1 和 Compose v5.0.2。官方容器固定为 <code>v0.13.0</code>，核验 PostgreSQL、Web 和 API 的镜像摘要。Playwright Chromium <code>148.0.7778.96</code> 采集真实页面。</p>
+<table>
+<thead><tr><th scope="col">问题</th><th scope="col">恢复和结果</th></tr></thead>
+<tbody>
+<tr><td>沙箱阻止 Docker socket 与 GitHub</td><td>经批准的部署命令可访问。无需改动本机 Docker 权限。</td></tr>
+<tr><td>Makefile 从 .env 读取 latest</td><td>持久化写入固定版本并启动 Compose。首次 /readyz 探测遇到启动竞态，重试成功。</td></tr>
+<tr><td>初次登录被网页 onboarding 重定向</td><td>对试验账号调用官方后端 onboarding 完成入口后，实测正常打开 HARN-1。</td></tr>
+<tr><td>设备授权过期</td><td>已有本机 ChatGPT 登录可用，走 CLI 闭环并独立验收。容器原生派发需一次成功的设备登录，当前留作未验项目。</td></tr>
+</tbody>
+</table>
+<p><a href="../../../../artifacts/multica-e001-20261201/service.txt">Docker 与健康探针</a> · <a href="../../../../artifacts/multica-e001-20261201/ledger.json">截图时间、来源和校验值</a></p>
+<p><a href="../../../ops/2026-12-01-multica-local.md">本机操作记录与清理</a> · <a href="../../../../artifacts/multica-e001-20261201/README.md">证据索引</a> · <a href="https://github.com/multica-ai/multica/releases/tag/v0.13.0">固定发行版</a></p>
+</section>
+</main>
+</body>
+</html>
